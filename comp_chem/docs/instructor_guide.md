@@ -50,7 +50,7 @@ a **Reflection**, `lab.score()` and the course **Submit** button. Students then 
 | | Lab 5 `comp05_CO2_ML_surface`: ML surface | 60 min | 1.5 min | saves the surface for Lab 6 |
 | | Lab 6 `comp06_CO2_MD_IR`: MD and the IR spectrum | 60 min | 3 min | |
 | | Project briefing (10 min): assign molecules, show an example abstract | | | |
-| **Week** | Lab 7 `comp07_project`: project, abstract and figures | 4–6 h of student time | 5–10 min | an office hour midway helps |
+| **Project** | Lab 7 `comp07_project`: project, abstract and figures | 4–6 h of student time | 5–10 min | an office hour midway helps |
 
 Labs 2 → 3 and 4 → 5 → 6 pass results through `comp_chem/results/`, but each lab loads the reference copy from `data/` if the
 student's file is missing (it prints which it used), so nobody is blocked. Lab 6 refits the reference surface (2 s) if Lab 5's

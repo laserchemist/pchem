@@ -18,7 +18,7 @@ point; the code is how you make the physics do something.
 |---|---|---|
 | **Session 1** (3 h) | 1. From the H atom to O₂ · 2. CO ab initio · 3. Vibrational levels | the variational principle; the chemical bond in H₂⁺ and H₂; electron correlation; spin states of O₂; basis sets; quantum vibrational levels and anharmonicity |
 | **Session 2** (3 h) | 4. CO₂ normal modes and IR · 5. ML surface · 6. Molecular dynamics | normal modes; IR selection rules; machine-learned surfaces; classical MD; spectra from dynamics |
-| **Project week** | 7. Your project | the full workflow for a new molecule; abstract and figures |
+| **Project** | 7. Your project | the full workflow for a new molecule; abstract and figures |
 
 Finish any parts of Labs 1–6 that you did not complete in the lab session before you start your project. Each lab opens from its
 button on the course's **Computational Chemistry** page (`compute.html`).

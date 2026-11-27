@@ -5,7 +5,8 @@ atom, where the exact answer is known, and finish by running molecular dynamics 
 surface, which they use to explain why CO₂ absorbs infrared light. Everything runs in Jupyter with pip-installable packages:
 [PySCF](https://pyscf.org), NumPy, SciPy, Matplotlib, scikit-learn and py3Dmol.
 
-**Format:** two 3-hour lab sessions plus one week of independent project work, ending in an abstract and figures. Students
+**Format:** two 3-hour lab sessions plus an independent project, ending in an abstract and figures. The labs fit in one
+week with the project overlapping or following; the pacing is up to the instructor. Students
 open each lab from its button on the course page `compute.html` (in the repository root), which uses nbgitpuller.
 
 All seven labs are in the CHEM 3376 course format: the course initialization cell, 💡 hints, `x = ...` blanks, answer checks
@@ -20,7 +21,7 @@ last) and **Conclusions**, a reflection, `lab.score()` and the course **Submit**
 | 4 | `comp04_CO2_normal_modes` | 2 | equilibrium geometry, Hessian (checked by finite difference), mass-weighted normal modes, IR intensities, Planck curve | selection rules from symmetry; the greenhouse bend | 12 |
 | 5 | `comp05_CO2_ML_surface` | 2 | normal-mode sampler, symmetry-adapted features, Gaussian-process surface, learning curve, bond-charge dipole | learning a surface; testing on unseen data; extrapolation | 11 |
 | 6 | `comp06_CO2_MD_IR` | 2 | forces, velocity Verlet, time-step test, IR spectrum from the dipole, trajectory averaging, 1500 K | classical dynamics; spectrum = Fourier transform of μ(t); rotational P/R contours | 13 |
-| 7 | `comp07_project` | project week | the same workflow for N₂O, OCS, HCN, CS₂, H₂O or SO₂ (checks test physics, not molecule-specific numbers) | abstract + figures | 12 |
+| 7 | `comp07_project` | project | the same workflow for N₂O, OCS, HCN, CS₂, H₂O or SO₂ (checks test physics, not molecule-specific numbers) | abstract + figures | 12 |
 
 ## Repository layout
 
@@ -44,9 +45,11 @@ tools/         build_notebooks.py: makes the lab folders and instructor/ from sr
 
 ## Setup on a JupyterHub
 
-```bash
-pip install -r requirements.txt
-```
+Nothing has to be installed on the hub. Each lab starts with a **Software check** cell that runs
+`hub_setup.ensure_packages()`: it installs any missing package (PySCF 2.15.1, scikit-learn, py3Dmol) with
+`pip install --user`, into the student's home folder, which the hub keeps between sessions, so it happens once per student
+(1–2 minutes). To change the PySCF version for every lab, edit `REQUIRED` in `hub_setup.py`. If you can add packages to the
+hub image instead, `pip install -r requirements.txt` there and the check finds them already installed.
 
 Students need the lab folders, `labkit/` and `data/`; keep the folder structure. **Do not distribute `instructor/` or
 `src/`** (they hold the solutions and the plain answer keys): nbgitpuller copies the *whole* repository to every student, so

@@ -83,6 +83,20 @@ else:
 ver = '2026Comp06V1'
 
 # %% [markdown]
+# ### 📦 Software check
+# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
+
+# %%
+# Just run this cell: check (and if needed install) PySCF and the other packages
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+    if os.path.isdir(os.path.join(_up, "labkit")):
+        sys.path.insert(0, os.path.abspath(_up))
+        break
+from hub_setup import ensure_packages
+ensure_packages()
+
+# %% [markdown]
 # ### 🧰 Standard imports
 # `numpy`, `matplotlib` and `labkit` (constants, the 3-D viewer and animations). No quantum chemistry in this lab: every energy
 # comes from the learned surface. The last lines load this lab's **answer checks**.

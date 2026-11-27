@@ -3,7 +3,7 @@
 # # Computational Lab 7 — Project: From Electrons to an Infrared Spectrum
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
-# **Project week.** Choose one triatomic molecule and carry out the full workflow you used for CO₂ in Labs 4–6:
+# **Project.** Choose one triatomic molecule and carry out the full workflow you used for CO₂ in Labs 4–6:
 #
 # 1. the equilibrium geometry (B3LYP/def2-SVP);
 # 2. harmonic normal modes and IR intensities;
@@ -81,6 +81,20 @@ else:
 # %%
 # 🔖 Lab version — do not edit. Used by the automated checks below.
 ver = '2026Comp07V1'
+
+# %% [markdown]
+# ### 📦 Software check
+# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
+
+# %%
+# Just run this cell: check (and if needed install) PySCF and the other packages
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+    if os.path.isdir(os.path.join(_up, "labkit")):
+        sys.path.insert(0, os.path.abspath(_up))
+        break
+from hub_setup import ensure_packages
+ensure_packages()
 
 # %% [markdown]
 # ### 🧰 Standard imports
