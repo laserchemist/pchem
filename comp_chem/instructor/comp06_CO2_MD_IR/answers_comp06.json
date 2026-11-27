@@ -1,6 +1,6 @@
 {
   "lab": "comp06",
-  "about": "Answer key for Computational Lab 6 (pchem_check.py). Reference values: instructor run on the Lab 5 surface. Edit this plain copy in src/; the build tool encodes the students' copy.",
+  "about": "Answer key for Computational Lab, Part 6 (pchem_check.py). Reference values: instructor run on the Part 5 surface. Edit this plain copy in src/; the build tool encodes the students' copy.",
   "common_mistakes": [
     {
       "factor": 1000,

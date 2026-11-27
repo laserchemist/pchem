@@ -1,6 +1,6 @@
 """hub_setup: make sure the packages the computational labs need are installed.
 
-Called once near the top of every lab:
+Called once near the top of every part:
 
     from hub_setup import ensure_packages
     ensure_packages()
@@ -10,7 +10,7 @@ student's own folder (``pip install --user``), which on a JupyterHub is kept bet
 so the install happens only the first time. If a --user install is not possible (for example
 inside a virtual environment), it falls back to a normal install.
 
-To change the version used by every lab, edit REQUIRED below.
+To change the version used by every part, edit REQUIRED below.
 """
 import importlib
 import importlib.util
@@ -25,7 +25,7 @@ except ImportError:  # Python < 3.8
 
 # import name -> (pip requirement to install, minimum acceptable version or None)
 REQUIRED = {
-    "pyscf":   ("pyscf==2.15.1", "2.4"),     # the version the labs were tested with
+    "pyscf":   ("pyscf==2.15.1", "2.4"),     # the version the parts were tested with
     "sklearn": ("scikit-learn>=1.3", "1.3"),
     "py3Dmol": ("py3Dmol>=2.0", None),
 }

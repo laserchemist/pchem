@@ -8,24 +8,27 @@ first principles. You will start from the Schrödinger equation for the electron
 time, to a movie of a vibrating, rotating CO₂ molecule and its infrared spectrum. Then you will do the same for a molecule of
 your choice and report the results as a short scientific abstract with figures.
 
+This is **one lab**, taken in **seven short parts** (40–100 minutes each): six guided parts over two 3-hour
+sessions, then the project (Part 7). Each part is one step of the same investigation.
+
 You will write the important pieces of code yourself: the energy calculation, the frequency analysis, the machine-learned
 surface, the integrator for Newton's equations, and the spectrum. Each piece is short (5–20 lines). The physics is the
 point; the code is how you make the physics do something.
 
 ## Schedule
 
-| when | labs | goals |
+| when | parts | goals |
 |---|---|---|
 | **Session 1** (3 h) | 1. From the H atom to O₂ · 2. CO ab initio · 3. Vibrational levels | the variational principle; the chemical bond in H₂⁺ and H₂; electron correlation; spin states of O₂; basis sets; quantum vibrational levels and anharmonicity |
 | **Session 2** (3 h) | 4. CO₂ normal modes and IR · 5. ML surface · 6. Molecular dynamics | normal modes; IR selection rules; machine-learned surfaces; classical MD; spectra from dynamics |
 | **Project** | 7. Your project | the full workflow for a new molecule; abstract and figures |
 
-Finish any parts of Labs 1–6 that you did not complete in the lab session before you start your project. Each lab opens from its
+Finish anything in Parts 1–6 that you did not complete in the lab session before you start your project. Each part opens from its
 button on the course's **Computational Chemistry** page (`compute.html`).
 
 ## How to work
 
-- Each lab is one notebook in its own folder (`comp_chem/comp01_H2_O2/`, `comp_chem/comp02_CO_ab_initio/`, ...). Run the
+- Each part is one notebook in its own folder (`comp_chem/comp01_H2_O2/`, `comp_chem/comp02_CO_ab_initio/`, ...). Run the
   initialization cell first, then the cells **in order** (Shift + Enter). If something seems wrong, use *Kernel → Restart & Run All*.
 - Replace each `...` with your answer; most answers are one line. Stuck? Open the 💡 **Hint** under the question.
 - After each question, run its check cell, `lab.check('…')`. A ✅ means you got it; a ❌ tells you what to fix, often naming
@@ -33,10 +36,10 @@ button on the course's **Computational Chemistry** page (`compute.html`).
   penalty for retrying, and `lab.score()` at the end shows your record.
 - **Discussion questions** ask you to explain a result. Write your answers in the markdown cell under each question (complete
   sentences, with numbers), then save the notebook and run its check.
-- Every lab starts with an **Abstract** (write it last) and ends with **Conclusions**, a **Reflection** and the **Submit** button.
+- Every part starts with an **Abstract** (write it last) and ends with **Conclusions**, a **Reflection** and the **Submit** button.
   Then export a PDF and upload it to Canvas.
 - Work with your lab partner, but each of you writes and runs your own notebook.
-- Each lab saves its results (for example `co2_harmonic.npz`) in `comp_chem/results/` for the next lab. If a lab is
+- Each part saves its results (for example `co2_harmonic.npz`) in `comp_chem/results/` for the next part. If a part is
   missing its input, it uses a provided copy in `data/` automatically, so you can always continue.
 - The 3-D viewers can be rotated with the mouse and zoomed with the scroll wheel.
 
@@ -53,11 +56,11 @@ button on the course's **Computational Chemistry** page (`compute.html`).
 
 The one awkward conversion is Newton's law: a [Å/fs²] = F [eV/Å] / m [amu] × 0.0096485. It is `lk.ACC` in the code.
 
-## Your project (Lab 7)
+## Your project (Part 7)
 
 Choose **one** molecule: N₂O, OCS, HCN, CS₂, H₂O or SO₂. (Check with your instructor so that the class covers several.)
 Apply the full workflow: geometry, harmonic modes and intensities, ML surface with a test-set error, MD at 300 K and one
-higher temperature, the MD spectrum, and a comparison with experiment. Lab 7 gives the structure, lists what to change
+higher temperature, the MD spectrum, and a comparison with experiment. Part 7 gives the structure, lists what to change
 from your CO₂ code, and checks the physics at each step.
 
 Budget about 4–6 hours of your own time. Most of the computer time is in the training data (1–5 minutes) and the averaged
@@ -65,8 +68,8 @@ spectra (2–4 minutes).
 
 ### What to hand in
 
-1. **Your completed Labs 1–7**, run from top to bottom, with all questions answered and submitted.
-2. **An abstract** of 150–250 words (in the Abstract cell of Lab 7). It should state:
+1. **Your completed Parts 1–7**, run from top to bottom, with all questions answered and submitted.
+2. **An abstract** of 150–250 words (in the Abstract cell of Part 7). It should state:
    - the question,
    - what you did (methods, in one or two sentences: B3LYP/def2-SVP, harmonic analysis, Gaussian-process surface with
      its test error, classical MD),
@@ -89,8 +92,8 @@ A good abstract can be read without the figures, and a good figure can be read w
 
 | part | weight |
 |---|---|
-| Labs 1–6: answer checks, discussion answers, abstracts and conclusions | 40 % |
-| Project (Lab 7): correct workflow, test-set error reported, sensible time step | 25 % |
+| Parts 1–6: answer checks, discussion answers, abstracts and conclusions | 40 % |
+| Project (Part 7): correct workflow, test-set error reported, sensible time step | 25 % |
 | Abstract | 20 % |
 | Figures and captions | 15 % |
 

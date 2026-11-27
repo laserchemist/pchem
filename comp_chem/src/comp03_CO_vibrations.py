@@ -1,13 +1,13 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 3: Quantum Vibrational Levels of CO on a Computed Curve
+# # Computational Lab, Part 3: Quantum Vibrational Levels of CO on a Computed Curve
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
-# The harmonic wavenumber from a curvature (Lab 2) is not what a spectrometer measures. Real bonds are **anharmonic**: they
+# The harmonic wavenumber from a curvature (Part 2) is not what a spectrometer measures. Real bonds are **anharmonic**: they
 # get softer as they stretch and eventually break. The CO fundamental is observed at **2143 cm⁻¹**, about 27 cm⁻¹ below the
 # harmonic value $\omega_e$ = 2170 cm⁻¹.
 #
-# In this lab you solve the vibrational Schrödinger equation **exactly on a grid** for the CCSD(T) curve from Lab 2:
+# In this part you solve the vibrational Schrödinger equation **exactly on a grid** for the CCSD(T) curve from Part 2:
 #
 # $$\left[-\frac{\hbar^2}{2\mu}\frac{d^2}{dr^2} + V(r)\right]\psi_v(r) = E_v\,\psi_v(r)$$
 #
@@ -19,7 +19,7 @@
 # 4. the **intensities** of the fundamental and the first overtone;
 # 5. the **isotope shift** of ¹³C¹⁶O.
 #
-# Every calculation here takes seconds. If you didn't finish Lab 2, a reference copy of its curve is used automatically.
+# Every calculation here takes seconds. If you didn't finish Part 2, a reference copy of its curve is used automatically.
 #
 # <br>**<center>Learning Goals**
 #
@@ -56,7 +56,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -79,12 +79,12 @@ ver = '2026Comp03V1'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -94,22 +94,22 @@ ensure_packages()
 # %% [markdown]
 # ### 🧰 Standard imports
 # `numpy`, `matplotlib`, a cubic spline from SciPy, and `labkit`, this course's helper package (constants and masses).
-# The last lines load this lab's **answer checks**: after each question, run `lab.check(...)`. A ✅ means you got it;
+# The last lines load this part's **answer checks**: after each question, run `lab.check(...)`. A ✅ means you got it;
 # a ❌ tells you what to fix. Fix the cell and run the check again, as often as you like.
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import numpy as np
 %matplotlib inline
 import matplotlib.pyplot as plt
 from scipy.interpolate import CubicSpline
-for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
 import labkit as lk
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp03.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp03.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp03', 'answers_comp03.json')
 
@@ -121,11 +121,11 @@ lab = Checker('comp03', 'answers_comp03.json')
 name = 'Instructor'  # SOLUTION
 
 # %% [markdown]
-# **Just run the cell below.** It loads the CCSD(T)/cc-pVTZ curve and the B3LYP dipole curve that you saved in Lab 2 (or
+# **Just run the cell below.** It loads the CCSD(T)/cc-pVTZ curve and the B3LYP dipole curve that you saved in Part 2 (or
 # the reference copy), and sets up the masses. Energies are in eV relative to the minimum; lengths in Å.
 
 # %%
-# Just run this cell: the curve from Lab 2, constants and masses
+# Just run this cell: the curve from Part 2, constants and masses
 d = np.load(lk.find_result("co_ccsdt_curve.npz"))
 r_pts, V_pts, mu_pts = d["r"], d["E_eV"], d["mu_D"]
 print(len(r_pts), "points from", r_pts[0], "to", r_pts[-1], "Å")
@@ -397,7 +397,7 @@ lab.check('5.1')
 summary = Table().with_columns(
     'Quantity', ['zero-point energy (cm⁻¹)', 'fundamental 0→1 (cm⁻¹)', 'ω_e (cm⁻¹)', 'ω_e x_e (cm⁻¹)',
                  'overtone/fundamental intensity', '¹³C¹⁶O fundamental (cm⁻¹)', '¹³C isotope shift (cm⁻¹)'],
-    'This lab', [round(zpe), round(wn[1], 1), round(we, 1), round(wexe, 2), f"{ratio_21 * wn[2] / wn[1]:.1e}",
+    'This part', [round(zpe), round(wn[1], 1), round(we, 1), round(wexe, 2), f"{ratio_21 * wn[2] / wn[1]:.1e}",
                  round(f13, 1), round(f13 - wn[1], 1)],
     'Experiment', ['1081.6', '2143.3', '2169.8', '13.29', '≈ 6.7e-03', '2096.1', '−47.2'])
 summary.show()
@@ -405,9 +405,9 @@ summary.show()
 # %% [markdown]
 # ### Looking ahead
 # This exact grid solution is easy in one dimension. A triatomic molecule has $3N - 5 = 4$ vibrations (linear), and a grid of
-# 600 points per coordinate would have $600^4 \approx 10^{11}$ points. In Labs 4–6 you will instead use (1) the **harmonic**
+# 600 points per coordinate would have $600^4 \approx 10^{11}$ points. In Parts 4–6 you will instead use (1) the **harmonic**
 # normal-mode approximation and (2) **classical molecular dynamics**, which costs little in many dimensions but has no
-# zero-point energy. Keep the zero-point energy from this lab in mind for that comparison.
+# zero-point energy. Keep the zero-point energy from this part in mind for that comparison.
 
 # %% [markdown]
 # ### 📝 Quick Check — Vibrational Levels
@@ -425,7 +425,7 @@ with open("questionsComp03.json", "r") as f:
 # ### <font color=blue> **Question 6. Conclusions.** </font>
 # <div style="border:2px solid #1f4e79; border-radius:8px; padding:10px 14px; background:#f3f7fb; color:#1a1a1a;">
 #
-# Write the **Conclusions** of this lab in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
+# Write the **Conclusions** of this part in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
 # from the summary table. Address:
 #
 # 1. How you know the numerical method is right (the harmonic test), and how close your fundamental is to experiment.
@@ -447,14 +447,14 @@ with open("questionsComp03.json", "r") as f:
 
 # %% [markdown]
 # ### <font color=blue> **Question 7.** </font>
-# At the end of each lab, please include a reflection.
-# * How did this lab go? Was it clear what each calculation was doing?
+# At the end of each part, please include a reflection.
+# * How did this part go? Was it clear what each calculation was doing?
 # * Which part of the Python was new to you, and which part was most useful?
 # * Did you use the hints? Which questions needed them?
 # * Were there questions you found especially challenging that you would like your instructor to review in class?
 # * How long did the lab take you to complete?
 #
-# **Use the markdown cell below this one and write your reflection on this lab.**
+# **Use the markdown cell below this one and write your reflection on this part.**
 #
 # ---
 
@@ -492,9 +492,9 @@ lab.check('7d')
 #    *not checked*: go back, fix it, and run its check again.
 # 3. 📨 **Click Submit Lab.** This records your score, your abstract, your conclusions and your discussion answers under your
 #    JupyterHub username. You can submit again after making changes; the latest submission counts.
-# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this lab's Canvas assignment.
+# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this part's Canvas assignment.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp03')

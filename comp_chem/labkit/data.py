@@ -26,17 +26,17 @@ def load_co2_samples():
 
 
 def results_path(name):
-    """Where a lab saves a result for the next lab: comp_chem/results/<name> (the folder is created if needed)."""
+    """Where a part saves a result for the next part: comp_chem/results/<name> (the folder is created if needed)."""
     folder = os.path.join(os.path.dirname(_HERE), "results")
     os.makedirs(folder, exist_ok=True)
     return os.path.join(folder, name)
 
 
 def find_result(name):
-    """Path of a result saved by an earlier lab, or of the reference copy in data/ if there is none (says which)."""
+    """Path of a result saved by an earlier part, or of the reference copy in data/ if there is none (says which)."""
     mine = os.path.join(os.path.dirname(_HERE), "results", name)
     if os.path.exists(mine):
-        print(f"using your saved {name} (from the earlier lab)")
+        print(f"using your saved {name} (from the earlier part)")
         return mine
     print(f"{name} not found in results/: using the reference copy in data/")
     return data_path(name)

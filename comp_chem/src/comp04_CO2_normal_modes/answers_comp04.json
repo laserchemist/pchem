@@ -1,6 +1,6 @@
 {
   "lab": "comp04",
-  "about": "Answer key for Computational Lab 4 (pchem_check.py). Reference values: B3LYP/def2-SVP, PySCF 2.x, instructor run. Edit this plain copy in src/; the build tool encodes the students' copy.",
+  "about": "Answer key for Computational Lab, Part 4 (pchem_check.py). Reference values: B3LYP/def2-SVP, PySCF 2.x, instructor run. Edit this plain copy in src/; the build tool encodes the students' copy.",
   "common_mistakes": [
     {
       "factor": 27.211386,

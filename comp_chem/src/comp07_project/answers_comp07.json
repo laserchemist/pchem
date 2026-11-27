@@ -1,6 +1,6 @@
 {
   "lab": "comp07",
-  "about": "Answer key for Computational Lab 7, the project (pchem_check.py). The checks test physics that holds for every molecule in the list (no molecule-specific answers). Edit this plain copy in src/; the build tool encodes the students' copy.",
+  "about": "Answer key for Computational Lab, Part 7, the project (pchem_check.py). The checks test physics that holds for every molecule in the list (no molecule-specific answers). Edit this plain copy in src/; the build tool encodes the students' copy.",
   "common_mistakes": [
     {"factor": 27.211386, "feedback": "Off by a factor of 27.2: a hartree ↔ eV conversion is missing, or used twice."},
     {"factor": 0.529177, "feedback": "Off by a factor of 0.529: a bohr ↔ Å conversion is missing, or used twice. The gradient is in hartree/<b>bohr</b>."}
@@ -48,7 +48,7 @@
          "wrong": [{"when": "abs(value * lk.ACC - 1) < 0.01", "feedback": "About 100 times too much energy: <code>lk.ACC</code> is missing from Q."},
                    {"when": "abs(value - 0.5) < 0.01", "feedback": "Half the energy: Q = √(<b>2</b>ε)/ω."}]}
       ],
-      "ok": "Same sampler as Lab 5, now for any number of modes."
+      "ok": "Same sampler as Part 5, now for any number of modes."
     },
     "4.1": {
       "title": "Learned surface and dipole", "needs": ["gp", "rms", "c_dip", "rms_mu", "Fs"],
@@ -67,7 +67,7 @@
       "tests": [
         {"assert": "np.allclose(_Fm, _ref, atol=1e-4)", "hint": "<code>return -((e[0::2] - e[1::2]) / (2 * h)).reshape(3, 3)</code>.",
          "wrong": [{"when": "np.allclose(_Fm, -_ref, atol=1e-4)", "feedback": "Wrong sign: the force is <b>minus</b> the gradient."}]},
-        {"assert": "1000 * np.ptp(et) < 5", "hint": "The total energy should be conserved to a few meV over 2 ps. Check the three Verlet lines (as in Lab 6) and the time step <code>cfg[\"dt\"]</code>."}
+        {"assert": "1000 * np.ptp(et) < 5", "hint": "The total energy should be conserved to a few meV over 2 ps. Check the three Verlet lines (as in Part 6) and the time step <code>cfg[\"dt\"]</code>."}
       ],
       "ok": "Stable, energy-conserving dynamics for your molecule."
     },

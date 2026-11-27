@@ -1,6 +1,6 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 4: CO₂ — Normal Modes and Why It Absorbs Infrared Light
+# # Computational Lab, Part 4: CO₂ — Normal Modes and Why It Absorbs Infrared Light
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
 # CO₂ is only 0.04 % of the atmosphere, yet it is the main long-lived greenhouse gas. It has no permanent dipole moment, and it
@@ -12,7 +12,7 @@
 # $$E \approx E_0 + \tfrac12 \sum_{ij} H_{ij}\, \Delta x_i\, \Delta x_j, \qquad H_{ij} = \frac{\partial^2 E}{\partial x_i\,\partial x_j}.$$
 #
 # $H$ is the **Hessian** (force-constant matrix). The vibrations that move independently are the **normal modes**: the
-# eigenvectors of the *mass-weighted* Hessian $H_{ij}/\sqrt{m_i m_j}$, whose eigenvalues are $\omega^2$. In this lab you will:
+# eigenvectors of the *mass-weighted* Hessian $H_{ij}/\sqrt{m_i m_j}$, whose eigenvalues are $\omega^2$. In this part you will:
 #
 # 1. find the equilibrium geometry of CO₂ with DFT (B3LYP/def2-SVP);
 # 2. compute the Hessian, and check one element yourself by finite differences;
@@ -20,7 +20,7 @@
 # 4. compute each mode's **IR intensity** from the change of the dipole;
 # 5. place the spectrum under the Earth's thermal emission: **the greenhouse connection**.
 #
-# Your results are saved for Labs 5 and 6.
+# Your results are saved for Parts 5 and 6.
 #
 # <br>**<center>Learning Goals**
 #
@@ -58,7 +58,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -81,12 +81,12 @@ ver = '2026Comp04V1'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -96,23 +96,23 @@ ensure_packages()
 # %% [markdown]
 # ### 🧰 Standard imports
 # `numpy`, `matplotlib`, a one-variable minimiser from SciPy, PySCF's `gto` and `dft`, and `labkit` (constants, masses and the
-# 3-D viewer). The last lines load this lab's **answer checks**: after each question, run `lab.check(...)`.
+# 3-D viewer). The last lines load this part's **answer checks**: after each question, run `lab.check(...)`.
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import time
 import numpy as np
 %matplotlib inline
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize_scalar
 from pyscf import gto, dft
-for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
 import labkit as lk
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp04.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp04.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp04', 'answers_comp04.json')
 
@@ -157,7 +157,7 @@ print(linear_co2(1.16))
 # `scipy.optimize.minimize_scalar` to find the bond length `r_e` that minimises it (about 15 s). Experiment: 1.1600 Å.
 #
 # 🐍 **Python tip — passing a function to a function.** `minimize_scalar(energy_of_r, ...)` hands your function to SciPy, which
-# calls it at the bond lengths it chooses until it finds the minimum. You did the same in Lab 1 with `h_atom_energy`.
+# calls it at the bond lengths it chooses until it finds the minimum. You did the same in Part 1 with `h_atom_energy`.
 #
 # <details><summary>💡 <b>Hint</b></summary>
 #
@@ -373,7 +373,7 @@ lab.check('4.1')
 # <font color=green>
 #
 # Explain from symmetry why the symmetric stretch has **zero** intensity while the bend and the asymmetric stretch are strong.
-# Sketch (in words) the two C=O bond dipoles at the two turning points of each vibration: do they cancel? Compare with O₂ (Lab 1).
+# Sketch (in words) the two C=O bond dipoles at the two turning points of each vibration: do they cancel? Compare with O₂ (Part 1).
 # </font>
 #
 # ---
@@ -397,7 +397,7 @@ lab.check('4.2d')
 #
 # $$B(\tilde\nu) \propto \frac{\tilde\nu^3}{e^{x} - 1}, \qquad x = \frac{hc\tilde\nu}{k_BT} .$$
 #
-# In the units of this lab, $x$ = (ν̃ in eV) / ($k_B T$ in eV) = `nu / lk.EV_TO_CM1 / (lk.KB_EV * T)`.
+# In the units of this part, $x$ = (ν̃ in eV) / ($k_B T$ in eV) = `nu / lk.EV_TO_CM1 / (lk.KB_EV * T)`.
 
 # %% [markdown]
 # ### <font color=blue> **Question 5.1.** </font>
@@ -448,11 +448,11 @@ lab.check('5.1')
 lab.check('5.2d')
 
 # %% [markdown]
-# ## 6. Save the Results for Labs 5 and 6
+# ## 6. Save the Results for Parts 5 and 6
 # **Just run the cell below.** It saves the geometry, modes, wavenumbers and intensities to `comp_chem/results/`.
 
 # %%
-# Just run this cell: save for Labs 5 and 6
+# Just run this cell: save for Parts 5 and 6
 np.savez(lk.results_path("co2_harmonic.npz"), symbols=np.array(symbols), X0=X0, wn=wn, disp=disp, modes=modes,
          intensity=A, masses=masses)
 print("saved results/co2_harmonic.npz")
@@ -489,19 +489,19 @@ with open("questionsComp04.json", "r") as f:
 # ### <font color=blue> **Question 7. Conclusions.** </font>
 # <div style="border:2px solid #1f4e79; border-radius:8px; padding:10px 14px; background:#f3f7fb; color:#1a1a1a;">
 #
-# Write the **Conclusions** of this lab in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
+# Write the **Conclusions** of this part in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
 # from the summary table. Address:
 #
 # 1. How well harmonic B3LYP/def2-SVP reproduces the observed frequencies and intensities, and which errors are largest.
 # 2. The symmetry argument for which modes are IR-active.
 # 3. Why CO₂ is a greenhouse gas and O₂ and N₂ are not.
-# 4. One limitation of the harmonic picture that Labs 5 and 6 will remove.
+# 4. One limitation of the harmonic picture that Parts 5 and 6 will remove.
 # </div>
 #
 # ---
 
 # %% [markdown] answer
-# Harmonic B3LYP/def2-SVP gives r_e = 1.163 Å (expt 1.160 Å) and vibrations at 654 (bend, ×2), 1389 and 2467 cm⁻¹; the bend is within 2 % of the observed 667 cm⁻¹, while the asymmetric stretch is 5 % above 2349 cm⁻¹, partly because the harmonic approximation ignores anharmonicity and partly because of the functional and the small basis. The intensities (2 × 33, 0 and 614 km/mol) have the observed pattern and are within about 30 % of experiment. The pattern follows from symmetry: the symmetric stretch keeps the inversion centre and has no dipole at any instant, while the bend and asymmetric stretch break it. O₂ and N₂ have only a symmetric stretch, so they cannot absorb infrared light; CO₂ can, and its bend lies under the peak of the Earth's thermal emission near 560 cm⁻¹, which is why it is a greenhouse gas. The harmonic picture is exact only for infinitesimal vibrations: it has no anharmonicity, no coupling between modes and no rotation, all of which shape the real spectrum. Labs 5 and 6 remove these limits with a machine-learned surface and molecular dynamics.
+# Harmonic B3LYP/def2-SVP gives r_e = 1.163 Å (expt 1.160 Å) and vibrations at 654 (bend, ×2), 1389 and 2467 cm⁻¹; the bend is within 2 % of the observed 667 cm⁻¹, while the asymmetric stretch is 5 % above 2349 cm⁻¹, partly because the harmonic approximation ignores anharmonicity and partly because of the functional and the small basis. The intensities (2 × 33, 0 and 614 km/mol) have the observed pattern and are within about 30 % of experiment. The pattern follows from symmetry: the symmetric stretch keeps the inversion centre and has no dipole at any instant, while the bend and asymmetric stretch break it. O₂ and N₂ have only a symmetric stretch, so they cannot absorb infrared light; CO₂ can, and its bend lies under the peak of the Earth's thermal emission near 560 cm⁻¹, which is why it is a greenhouse gas. The harmonic picture is exact only for infinitesimal vibrations: it has no anharmonicity, no coupling between modes and no rotation, all of which shape the real spectrum. Parts 5 and 6 remove these limits with a machine-learned surface and molecular dynamics.
 
 # %% [markdown]
 # ---
@@ -511,14 +511,14 @@ with open("questionsComp04.json", "r") as f:
 
 # %% [markdown]
 # ### <font color=blue> **Question 8.** </font>
-# At the end of each lab, please include a reflection.
-# * How did this lab go? Was it clear what each calculation was doing?
+# At the end of each part, please include a reflection.
+# * How did this part go? Was it clear what each calculation was doing?
 # * Which part of the Python was new to you, and which part was most useful?
 # * Did you use the hints? Which questions needed them?
 # * Were there questions you found especially challenging that you would like your instructor to review in class?
 # * How long did the lab take you to complete?
 #
-# **Use the markdown cell below this one and write your reflection on this lab.**
+# **Use the markdown cell below this one and write your reflection on this part.**
 #
 # ---
 
@@ -558,9 +558,9 @@ lab.check('8d')
 #    *not checked*: go back, fix it, and run its check again.
 # 3. 📨 **Click Submit Lab.** This records your score, your abstract, your conclusions and your discussion answers under your
 #    JupyterHub username. You can submit again after making changes; the latest submission counts.
-# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this lab's Canvas assignment.
+# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this part's Canvas assignment.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp04')

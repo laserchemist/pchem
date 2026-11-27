@@ -1,15 +1,15 @@
 # From electrons to infrared spectra: a computational physical chemistry lab
 
-An undergraduate computational laboratory for physical chemistry juniors and seniors. Students start with the hydrogen
+An undergraduate computational laboratory for physical chemistry juniors and seniors: **one lab, in seven short parts**. Students start with the hydrogen
 atom, where the exact answer is known, and finish by running molecular dynamics on a machine-learned potential energy
 surface, which they use to explain why CO₂ absorbs infrared light. Everything runs in Jupyter with pip-installable packages:
 [PySCF](https://pyscf.org), NumPy, SciPy, Matplotlib, scikit-learn and py3Dmol.
 
-**Format:** two 3-hour lab sessions plus an independent project, ending in an abstract and figures. The labs fit in one
+**Format:** two 3-hour lab sessions plus an independent project, ending in an abstract and figures. The parts fit in one
 week with the project overlapping or following; the pacing is up to the instructor. Students
-open each lab from its button on the course page `compute.html` (in the repository root), which uses nbgitpuller.
+open each part from its button on the course page `compute.html` (in the repository root), which uses nbgitpuller.
 
-All seven labs are in the CHEM 3376 course format: the course initialization cell, 💡 hints, `x = ...` blanks, answer checks
+All seven parts are in the CHEM 3376 course format: the course initialization cell, 💡 hints, `x = ...` blanks, answer checks
 with feedback for typical wrong answers (`lab.check(...)`), discussion questions, a practice quiz, an **Abstract** (written
 last) and **Conclusions**, a reflection, `lab.score()` and the course **Submit** button.
 
@@ -25,30 +25,30 @@ last) and **Conclusions**, a reflection, `lab.score()` and the course **Submit**
 
 ## Repository layout
 
-Each lab lives in its own folder, with its notebook, the answer checker `pchem_check.py`, its answer key
+Each part lives in its own folder, with its notebook, the answer checker `pchem_check.py`, its answer key
 `answers_compNN.json` (encoded in the student folder) and a quiz file `questionsCompNN.json`. The initialization cell loads
 `init.py` or `init_access.py` from `shared-public/` (it looks one, two and three folders up, so `pchem/shared-public` is
-found). Labs 2–7 import `labkit` from `comp_chem/`, and pass results to the next lab through `comp_chem/results/`
+found). Parts 2–7 import `labkit` from `comp_chem/`, and pass results to the next part through `comp_chem/results/`
 (not in git); a lab whose input is missing uses the reference copy in `data/`.
 
 ```
-comp01_H2_O2/ ... comp07_project/   the seven labs, course format     <- what students open
+comp01_H2_O2/ ... comp07_project/   the seven parts, course format     <- what students open
 instructor/    the same labs with solutions, sample answers, plain answer keys and executed outputs
 labkit/        small helper package: units, 3-D viewers/animations, data loaders, results/ helpers
 data/          precomputed fallback data (CO curve, CO2 harmonic results, 320 CO2 DFT points)
-results/       created when students run the labs: each lab's output for the next (ignored by git)
+results/       created when students run the parts: each part's output for the next (ignored by git)
 docs/          student handout and the instructor book (instructor_guide.md)
-src/           single source for each lab (compNN_*.py) and its assets (src/compNN_*/: plain answer key, quiz);
+src/           single source for each part (compNN_*.py) and its assets (src/compNN_*/: plain answer key, quiz);
                src/_shared/pchem_check.py is the one master checker, copied into every lab folder by the build
 tools/         build_notebooks.py: makes the lab folders and instructor/ from src/
 ```
 
 ## Setup on a JupyterHub
 
-Nothing has to be installed on the hub. Each lab starts with a **Software check** cell that runs
+Nothing has to be installed on the hub. Each part starts with a **Software check** cell that runs
 `hub_setup.ensure_packages()`: it installs any missing package (PySCF 2.15.1, scikit-learn, py3Dmol) with
 `pip install --user`, into the student's home folder, which the hub keeps between sessions, so it happens once per student
-(1–2 minutes). To change the PySCF version for every lab, edit `REQUIRED` in `hub_setup.py`. If you can add packages to the
+(1–2 minutes). To change the PySCF version for every part, edit `REQUIRED` in `hub_setup.py`. If you can add packages to the
 hub image instead, `pip install -r requirements.txt` there and the check finds them already installed.
 
 Students need the lab folders, `labkit/` and `data/`; keep the folder structure. **Do not distribute `instructor/` or

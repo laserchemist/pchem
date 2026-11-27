@@ -6,18 +6,22 @@ are the other half of it: each holds the full solution, a sample answer for ever
 conclusions), instructor notes, the plain answer key and the outputs of a complete reference run. Open the instructor
 notebook next to this book when you prepare a session.
 
-Contents: 1. Purpose and learning goals · 2. Theory background: the thread through all seven labs · 3. Schedule ·
-4. Setup and distribution · 5. The answer checks · 6. Lab-by-lab notes (theory in brief, the goal of each part, questions
+Contents: 1. Purpose and learning goals · 2. Theory background: the thread through all seven parts · 3. Schedule ·
+4. Setup and distribution · 5. The answer checks · 6. Part-by-part notes (theory in brief, the goal of each part, questions
 students ask, reference values, teaching points, every check and the mistakes it recognises) · 7. Assessment ·
 8. Troubleshooting · 9. Maintaining the material · 10. Further reading
 
 **If electronic-structure theory or simulation is not your field,** read §2 first (about 20 minutes), then, before each
-session, the "Theory in brief" and "Goals, part by part" of the labs you will run. That is enough to answer the questions
+session, the "Theory in brief" and "Goals, part by part" of the parts you will run. That is enough to answer the questions
 students ask during a session; the reference values and check tables are for looking things up while you circulate.
 
 ## 1. Purpose and learning goals
 
-The labs take physical chemistry juniors and seniors from the hydrogen atom to a dynamical simulation of an infrared spectrum,
+**One lab, seven parts.** The computational investigation is *one* lab of the course, about a week, divided into
+seven short parts (40–100 minutes each) so that each part carries one idea: six guided parts over two 3-hour sessions,
+then the project (Part 7). Call them parts, not labs, when you introduce them: seven "labs" sounds like seven weeks.
+
+The parts take physical chemistry juniors and seniors from the hydrogen atom to a dynamical simulation of an infrared spectrum,
 with the physics in front and the code kept short. By the end, students should be able to:
 
 1. explain the variational principle and the Born–Oppenheimer potential energy surface, and compute surfaces with
@@ -37,17 +41,17 @@ The ML/MD part follows research practice in a form undergraduates can complete: 
 normal-mode displacement, held-out test sets, harmonic frequencies checked against the reference, a physically motivated dipole
 model, and classical (not ring-polymer) dynamics.
 
-**The course format.** Every lab has the course initialization cell, an **Abstract** cell at the top (written last), short
+**The course format.** Every part has the course initialization cell, an **Abstract** cell at the top (written last), short
 scaffolded code (`x = ...` blanks, usually one to three per question) with a 💡 hint under each question, answer checks after
 each question (`lab.check('2.1')`), discussion questions answered in markdown, a practice quiz (jupyterquiz), **Conclusions**,
 a **Reflection**, `lab.score()` and the course **Submit** button. Students then export a PDF to Canvas.
 
-## 2. Theory background: the thread through all seven labs
+## 2. Theory background: the thread through all seven parts
 
-The seven labs follow one chain of ideas: **electrons → a potential energy surface → vibrations → an infrared spectrum**.
-Each lab adds one link. This section explains the chain at the level of an undergraduate physical chemistry course (Atkins
-Topics 7–11 or McQuarrie & Simon Chapters 5–13 are enough background). Each lab section in §6 then adds the details for
-that lab.
+The seven parts follow one chain of ideas: **electrons → a potential energy surface → vibrations → an infrared spectrum**.
+Each part adds one link. This section explains the chain at the level of an undergraduate physical chemistry course (Atkins
+Topics 7–11 or McQuarrie & Simon Chapters 5–13 are enough background). Each part section in §6 then adds the details for
+that part.
 
 ### 2.1 Two problems instead of one: the Born–Oppenheimer approximation
 The Schrödinger equation for a molecule includes electrons and nuclei. Nuclei are at least 1836 times heavier than electrons,
@@ -58,8 +62,8 @@ so the electrons adjust almost instantly to wherever the nuclei are. The problem
 2. **The nuclear problem.** The nuclei move on E(**R**). Its minimum is the equilibrium geometry; its curvature gives the
    vibrational frequencies; its depth gives the bond energy.
 
-Labs 1–2 solve problem 1, the electronic problem. Labs 3–6 solve problem 2, the nuclear problem: Lab 3 does it quantum
-mechanically, Lab 4 in the harmonic approximation and Lab 6 classically. A consequence used in Lab 3 is that isotopes share
+Parts 1–2 solve problem 1, the electronic problem. Parts 3–6 solve problem 2, the nuclear problem: Part 3 does it quantum
+mechanically, Part 4 in the harmonic approximation and Part 6 classically. A consequence used in Part 3 is that isotopes share
 one PES, because the electronic problem does not depend on the nuclear masses; only the masses in the nuclear problem change.
 
 ### 2.2 The electronic problem: how computational chemistry approximates ψ
@@ -76,11 +80,11 @@ method makes two choices.
 
 | method | idea | cost grows as* | improvable by a known path? | where |
 |---|---|---|---|---|
-| Hartree–Fock (HF) | each electron moves in the *average* field of the others; one Slater determinant | N⁴ | no (its error is the correlation energy) | Labs 1, 2 |
-| MP2 | second-order perturbation theory on top of HF | N⁵ | partly (the series can misbehave) | Lab 2 |
-| CCSD, CCSD(T) | coupled cluster: add excitations of one, two (and, perturbatively, three) electrons out of HF | N⁶, N⁷ | yes: CCSD → CCSD(T) → CCSDT … | Lab 2 |
-| Full CI | every determinant that fits in the basis: exact *within that basis* | exponential | exact in the basis | Lab 1 (H₂) |
-| DFT (B3LYP) | the energy as a functional of the density; an approximate exchange–correlation functional | ≈ N³–N⁴ | no: functionals are chosen, not converged | Labs 1, 4–7 |
+| Hartree–Fock (HF) | each electron moves in the *average* field of the others; one Slater determinant | N⁴ | no (its error is the correlation energy) | Parts 1, 2 |
+| MP2 | second-order perturbation theory on top of HF | N⁵ | partly (the series can misbehave) | Part 2 |
+| CCSD, CCSD(T) | coupled cluster: add excitations of one, two (and, perturbatively, three) electrons out of HF | N⁶, N⁷ | yes: CCSD → CCSD(T) → CCSDT … | Part 2 |
+| Full CI | every determinant that fits in the basis: exact *within that basis* | exponential | exact in the basis | Part 1 (H₂) |
+| DFT (B3LYP) | the energy as a functional of the density; an approximate exchange–correlation functional | ≈ N³–N⁴ | no: functionals are chosen, not converged | Parts 1, 4–7 |
 
 \*N is the number of basis functions; doubling it makes HF about 16 times slower and CCSD(T) about 128 times slower.
 
@@ -88,17 +92,17 @@ Four ideas recur throughout:
 
 - **The variational principle.** For any trial wavefunction, ⟨H⟩ ≥ E₀. Lowering the energy by adjusting parameters
   therefore moves toward the truth, and a larger basis can only lower (or keep) a variational energy. HF, full CI and the
-  STO-nG fits of Lab 1 are variational. MP2 and coupled cluster are *not*, so a lower MP2 energy is not automatically a
+  STO-nG fits of Part 1 are variational. MP2 and coupled cluster are *not*, so a lower MP2 energy is not automatically a
   better one.
 - **Correlation energy.** E_corr = E_exact − E_HF. It is under 1 % of the total energy but as large as the chemistry: for
   CO it is about −8 eV, comparable to the 11 eV bond energy. HF also fails qualitatively when bonds break: it dissociates H₂ into a
-  half-ionic mixture (Lab 1).
+  half-ionic mixture (Part 1).
 - **Systematic improvability.** Wavefunction methods form a ladder of method and basis, and climbing it converges toward the
   exact answer. DFT is cheaper and often as accurate, but it has no ladder: when B3LYP is wrong (O₂'s bond energy, N₂O's
-  dipole), there is no next step to take. That is why Lab 1 uses full CI where it is affordable, and DFT for O₂ and the
+  dipole), there is no next step to take. That is why Part 1 uses full CI where it is affordable, and DFT for O₂ and the
   triatomics.
 - **Agreement is not convergence.** A method can match experiment through a cancellation of errors. CCSD(T)/cc-pVTZ gives
-  CO's frequency almost exactly while its bond length is still 0.004 Å too long (Lab 2).
+  CO's frequency almost exactly while its bond length is still 0.004 Å too long (Part 2).
 
 ### 2.3 The nuclear problem: vibrations from the surface
 - **Harmonic approximation.** Near the minimum, E ≈ E_e + ½k(R − R_e)². This gives ν̃ = (1/2πc)√(k/μ), with μ the
@@ -107,17 +111,17 @@ Four ideas recur throughout:
   vibrations and a nonlinear one 3N − 6; the other five or six eigenvalues are translations and rotations, which come out
   near zero.
 - **Beyond harmonic.** A real curve is anharmonic: levels crowd together as v increases, the fundamental lies below ω_e,
-  overtones appear, and the zero-point energy is not exactly ω_e/2. Lab 3 solves the 1-D Schrödinger equation numerically on
+  overtones appear, and the zero-point energy is not exactly ω_e/2. Part 3 solves the 1-D Schrödinger equation numerically on
   the computed curve to get all of these.
 - **Harmonic ≠ observed.** A computed harmonic frequency should be compared with the experimental harmonic constant ω_e, not
   with the observed fundamental. For CO the two differ by 2ω_e x_e ≈ 26 cm⁻¹, and for O–H stretches by more than
-  150 cm⁻¹. B3LYP stretching frequencies in these labs come out 3–9 % above the observed fundamentals; bends vary in both
+  150 cm⁻¹. B3LYP stretching frequencies in these parts come out 3–9 % above the observed fundamentals; bends vary in both
   directions (CO₂'s bend is 2 % low). This is why published work often applies empirical scale factors near 0.96.
 
 ### 2.4 From vibrations to infrared spectra
 A vibration absorbs infrared light only if it changes the dipole moment. In the harmonic picture, the intensity is
 proportional to (∂μ/∂Q)², the squared derivative of the dipole along the normal mode. This is the gross selection rule. Two
-consequences run through the labs:
+consequences run through the parts:
 
 - **Symmetry decides activity.** Homonuclear diatomics (O₂, N₂) have no dipole at any bond length, so they are IR-inactive.
   CO₂'s symmetric stretch keeps the centre of inversion and therefore keeps μ = 0, so it is inactive. The bend and the
@@ -126,7 +130,7 @@ consequences run through the labs:
 - **Why CO₂ is a greenhouse gas.** Earth radiates like a 288 K black body peaking near 565 cm⁻¹, and CO₂'s IR-active bend
   (667 cm⁻¹) sits right under that peak. N₂ and O₂, the bulk of the atmosphere, have no IR-active vibration at all.
 
-### 2.5 Making the surface cheap: machine learning (Lab 5)
+### 2.5 Making the surface cheap: machine learning (Part 5)
 Molecular dynamics needs the energy and forces 10⁴–10⁵ times, and a B3LYP energy costs about a second, so running DFT at every
 step would take hours. Instead, compute a few hundred DFT energies at sampled geometries and fit a smooth function through them.
 That function is a **machine-learned potential**. The fit uses a **Gaussian process (GP)**, which predicts the energy at a
@@ -143,7 +147,7 @@ habits from research practice are built in:
 ML potentials interpolate well and extrapolate badly: away from the training data the GP's prediction reverts to the mean,
 although its uncertainty grows so that it "knows" it is guessing.
 
-### 2.6 Letting the nuclei move: molecular dynamics (Lab 6)
+### 2.6 Letting the nuclei move: molecular dynamics (Part 6)
 Classical MD integrates Newton's equations, mᵢẍᵢ = −∇ᵢE, in small time steps. Velocity Verlet is the standard integrator: it
 is time-reversible and conserves energy without long-term drift, and its energy error scales as Δt². The time step must be
 about 1/20 of the fastest vibrational period: 0.5 fs for CO₂ (a period of 14 fs) and 0.25 fs for molecules with X–H
@@ -153,7 +157,7 @@ The IR spectrum comes out of the dynamics directly. A molecule absorbs at freque
 spectrum is the Fourier transform of μ(t), or equivalently of the dipole autocorrelation function. Unlike a harmonic
 calculation, MD includes anharmonicity, coupling between modes, rotation (which gives P and R branches) and temperature.
 What classical MD lacks is quantization: there is no zero-point energy and there are no discrete levels, so at 300 K the band
-positions sit close to the harmonic values rather than at the quantum fundamentals of Lab 3.
+positions sit close to the harmonic values rather than at the quantum fundamentals of Part 3.
 
 ### 2.7 Units used in the code
 `labkit` works in **eV, Å, amu and fs** (and cm⁻¹ for wavenumbers, D for dipoles). PySCF works in atomic units
@@ -163,12 +167,12 @@ positions sit close to the harmonic values rather than at the quantum fundamenta
 
 ### 2.8 Misconceptions to watch for
 - "A lower energy is always better." This holds only for variational methods, and only when comparing the same system.
-- "It agrees with experiment, so it is right." Agreement can come from cancelling errors (Lab 2), and the comparison must be
+- "It agrees with experiment, so it is right." Agreement can come from cancelling errors (Part 2), and the comparison must be
   like with like (harmonic vs ω_e; the B3LYP minimum vs the experimental r_e).
 - "The harmonic frequency is what the spectrometer measures." See §2.3.
 - "IR activity depends on how polar the molecule is." It depends on whether the vibration *changes* the dipole: CO₂ has no
   dipole but absorbs strongly, and CO has a tiny dipole but a strong band.
-- "The ML model is a black box that knows chemistry." It knows only its training data, as Lab 5 Section 5 shows.
+- "The ML model is a black box that knows chemistry." It knows only its training data, as Part 5 Section 5 shows.
 - "MD is a quantum simulation." The nuclei move classically; only the surface they move on comes from quantum mechanics.
 
 ## 3. Schedule
@@ -176,18 +180,18 @@ positions sit close to the harmonic values rather than at the quantum fundamenta
 | | content | time | compute (2 cores) | notes |
 |---|---|---|---|---|
 | **Session 1** | Introduction (15 min): PES, DFT vs wavefunction methods, Jupyter basics | | | running the first H-atom example together helps |
-| | Lab 1 `comp01_H2_O2`: H atom → Gaussians → variational principle → H₂⁺ → H₂ → O₂ | 100 min | 1 min | |
-| | Lab 2 `comp02_CO_ab_initio`: CO ab initio and basis sets | 45 min | 2 min | saves the CO curve for Lab 3 |
-| | Lab 3 `comp03_CO_vibrations`: vibrational levels | 40 min | seconds | the most mathematical lab; can be finished at home |
+| | Part 1 `comp01_H2_O2`: H atom → Gaussians → variational principle → H₂⁺ → H₂ → O₂ | 100 min | 1 min | |
+| | Part 2 `comp02_CO_ab_initio`: CO ab initio and basis sets | 45 min | 2 min | saves the CO curve for Part 3 |
+| | Part 3 `comp03_CO_vibrations`: vibrational levels | 40 min | seconds | the most mathematical part; can be finished at home |
 | **Session 2** | Recap (10 min): normal modes, IR selection rule | | | |
-| | Lab 4 `comp04_CO2_normal_modes`: CO₂ harmonic analysis and IR | 50 min | 25 s | saves modes for Labs 5–6 |
-| | Lab 5 `comp05_CO2_ML_surface`: ML surface | 60 min | 1.5 min | saves the surface for Lab 6 |
-| | Lab 6 `comp06_CO2_MD_IR`: MD and the IR spectrum | 60 min | 3 min | |
+| | Part 4 `comp04_CO2_normal_modes`: CO₂ harmonic analysis and IR | 50 min | 25 s | saves modes for Parts 5–6 |
+| | Part 5 `comp05_CO2_ML_surface`: ML surface | 60 min | 1.5 min | saves the surface for Part 6 |
+| | Part 6 `comp06_CO2_MD_IR`: MD and the IR spectrum | 60 min | 3 min | |
 | | Project briefing (10 min): assign molecules, show an example abstract | | | |
-| **Project** | Lab 7 `comp07_project`: project, abstract and figures | 4–6 h of student time | 5–10 min | an office hour midway helps |
+| **Project** | Part 7 `comp07_project`: project, abstract and figures | 4–6 h of student time | 5–10 min | an office hour midway helps |
 
-Labs 2 → 3 and 4 → 5 → 6 pass results through `comp_chem/results/`, but each lab loads the reference copy from `data/` if the
-student's file is missing (it prints which it used), so nobody is blocked. Lab 6 refits the reference surface (2 s) if Lab 5's
+Parts 2 → 3 and 4 → 5 → 6 pass results through `comp_chem/results/`, but each part loads the reference copy from `data/` if the
+student's file is missing (it prints which it used), so nobody is blocked. Part 6 refits the reference surface (2 s) if Part 5's
 is missing.
 
 **Assign project molecules** so that the class covers several. Good pairings for discussion: N₂O vs CS₂ (both linear, with and
@@ -196,7 +200,7 @@ without an inversion centre), H₂O vs SO₂ (both bent; light vs heavy atoms). 
 ## 4. Setup and distribution
 
 ### Software: installed automatically on first run
-Nothing has to be installed on the hub image. Near the top of every lab, the **📦 Software check** cell calls
+Nothing has to be installed on the hub image. Near the top of every part, the **📦 Software check** cell calls
 `ensure_packages()` in `comp_chem/hub_setup.py`:
 
 - If PySCF, scikit-learn or py3Dmol is missing or older than its minimum, the cell installs it with `pip install --user`
@@ -204,18 +208,18 @@ Nothing has to be installed on the hub image. Near the top of every lab, the **�
   the first time they open any lab). After that, the cell only prints the versions, in about a second.
 - The cell pins **PySCF 2.15.1**. If no wheel exists for that version on the hub's Python, it falls back to `pyscf>=2.4`. If
   `--user` is not allowed, as in some virtual environments, it falls back to a normal install. To change the version for
-  every lab, edit `REQUIRED` in `hub_setup.py`.
+  every part, edit `REQUIRED` in `hub_setup.py`.
 - If a package had already been imported at an older version in the running kernel, the cell asks the student to restart the
   kernel and run from the top.
 - If the install fails, for example because the hub has no internet access, the cell prints ❌ with the end of pip's message.
 
-**To avoid the first-run wait in class**, either ask students to open Lab 1 and run the Software check before the first
+**To avoid the first-run wait in class**, either ask students to open Part 1 and run the Software check before the first
 session, or preinstall the packages in the hub image with `pip install -r comp_chem/requirements.txt` (pyscf, numpy, scipy,
 matplotlib, scikit-learn, py3Dmol). The check then finds them and installs nothing. When 30 students install at once, the
 downloads come from PyPI simultaneously; this works, but it is the slowest way to start a session.
 
 The course's `shared-public/` must also provide `init.py`/`init_access.py` (`display_quiz`, `Table`, `json`, styling) and
-`lab_submit.py`. gofer is not needed by these labs; the init files import it only if it is installed. PySCF has Linux and
+`lab_submit.py`. gofer is not needed by these parts; the init files import it only if it is installed. PySCF has Linux and
 macOS wheels and does not support native Windows, so students need the hub (or WSL).
 
 ### What students open
@@ -238,7 +242,7 @@ compute times in §3 are for 2 cores. Memory stays well under 1 GB per student; 
 CCSD(T)/cc-pVQZ for CO (~0.5 GB).
 
 ### Before the first session
-Open each lab once on the hub with a **fresh** test account (so that the Software check really installs PySCF and you see how
+Open each part once on the hub with a **fresh** test account (so that the Software check really installs PySCF and you see how
 long it takes) and run it top to bottom with the instructor notebook beside it (or run
 `python tools/build_notebooks.py --execute` on the hub, about 10 minutes on 8 cores). Check that the quiz and the 3-D viewer
 appear (the viewer needs JavaScript; without py3Dmol a matplotlib fallback appears), and click Submit once to confirm that
@@ -256,7 +260,7 @@ every lab folder by the build) reads the lab's answer key `answers_compNN.json`.
   as a value get their own messages. Students can retry as often as they like.
 - **Written answers** (abstract, discussions, conclusions, reflection) are "open" checks: they pass when the markdown cell under
   the question holds enough of the student's own writing (60 characters for discussions, 300 for conclusions, 400 for the
-  abstract; 600 for the Lab 7 abstract), read from the *saved* notebook. They are checked for presence, not graded.
+  abstract; 600 for the Part 7 abstract), read from the *saved* notebook. They are checked for presence, not graded.
 - **The record.** Every attempt is logged with a time stamp in `.compNN_check_log.json` next to the notebook, so it survives
   a kernel restart; `lab.score()` shows each question's status and attempts. The log is a plain file a determined student
   could edit: use it for feedback, not as the grade.
@@ -273,7 +277,7 @@ Each question has `tests`; each test is a Python expression in the notebook's va
 A `wrong` entry is `{"answer": 16.39, "feedback": "You left out E(H)."}` or `{"when": "value > 100", "feedback": ...}`, where
 `value` is the test's value and `answer` the key's answer. Optional fields: `needs` (names that must exist), `setup` (Python
 run first, on a copy of the namespace, e.g. to build a reference from the student's own data), `show_value: false`, and `ok`
-(the message on success). Labs whose numbers depend on each student's data or molecule (Lab 7) use asserts on physics
+(the message on success). Parts whose numbers depend on each student's data or molecule (Part 7) use asserts on physics
 (mode count, energy conservation, a finite-difference check of the gradient) rather than fixed numbers. The full format is in
 the docstring of `pchem_check.py`.
 
@@ -282,7 +286,7 @@ and run the lab once. The reference values in the keys came from complete runs o
 also tested against simulated typical mistakes (§6), each of which gets its targeted message. By hand:
 `python pchem_check.py encode KEY.json [OUT]` and `python pchem_check.py decode KEY.json [OUT]`.
 
-## 6. Lab-by-lab notes
+## 6. Part-by-part notes
 
 Reference values are from the executed instructor notebooks (PySCF 2.14.0, scikit-learn 1.9.1; B3LYP/def2-SVP unless
 stated). The Software check installs PySCF 2.15.1 on the hub; a change of minor version should move results only in the
@@ -290,7 +294,7 @@ last digits, inside the check tolerances, but confirm it once with a test accoun
 Students' values agree closely; the ML and MD numbers use fixed random seeds, so they are reproducible unless a student
 changes the order of the random draws.
 
-### Lab 1 (`comp01_H2_O2`): from the hydrogen atom to O₂
+### Part 1 (`comp01_H2_O2`): from the hydrogen atom to O₂
 25 checks (7 written). Abstract ≥ 400 characters, Conclusions `7c`, Reflection `8d`.
 
 **Theory in brief.** The lab has one storyline: *start where the exact answer is known and add one difficulty at a time*,
@@ -376,7 +380,7 @@ so that students can see what each approximation costs.
   in the force-constant conversion.
 - *Setup:* the lab needs the course's `shared-public/` (`init.py` / `init_access.py`, which provide `display_quiz`, `Table`,
   `json`). PySCF does not have to be on the hub image: the Software check installs it the first time a student opens any
-  lab (about a minute, once per student; see §4). gofer is no longer used by this lab.
+  lab (about a minute, once per student; see §4). gofer is no longer used by this part.
 
 **Checks** and the typical mistakes they recognise
 
@@ -410,10 +414,10 @@ so that students can see what each approximation costs.
 
 Factor diagnoses for every numeric test: ×27.2114, ×0.529177, ×1000, ×6.28319, and a sign flip.
 
-### Lab 2 (`comp02_CO_ab_initio`): ab initio theory and basis sets
+### Part 2 (`comp02_CO_ab_initio`): ab initio theory and basis sets
 13 checks (7 written). The ladder HF → MP2 → CCSD → CCSD(T) at one geometry, then curves, basis sets and the dipole.
 
-**Theory in brief.** Lab 1 used full CI where it was affordable and DFT where it was not. Lab 2 introduces the methods
+**Theory in brief.** Part 1 used full CI where it was affordable and DFT where it was not. Part 2 introduces the methods
 between those two extremes, the wavefunction ladder of §2.2, and applies them to a molecule with real chemistry: CO.
 
 - *The ladder.* HF neglects correlation. MP2 adds it by second-order perturbation theory: cheap, usually recovers most of
@@ -439,7 +443,7 @@ between those two extremes, the wavefunction ladder of §2.2, and applies them t
 | 2 curves and constants | write `fit_minimum` (tested on a synthetic curve first); curves for three methods in cc-pVTZ | r_e, k and ν̃ from a computed curve; correlation lengthens and weakens the bond (HF is too short and too stiff) |
 | 3 basis-set convergence | the same constants in cc-pVDZ (optionally cc-pVQZ) | method and basis are two separate axes of error; *agreement is not convergence* |
 | 4 dipole and IR | dipole by method; dμ/dr by finite difference | properties can be harder than energies; IR intensity ∝ (dμ/dr)², not μ² |
-| 5 save | save the CCSD(T) curve and dipole curve | the computed surface becomes the input of Lab 3 |
+| 5 save | save the CCSD(T) curve and dipole curve | the computed surface becomes the input of Part 3 |
 
 **Questions students ask**
 
@@ -458,7 +462,7 @@ between those two extremes, the wavefunction ladder of §2.2, and applies them t
   2169.8 cm⁻¹). CCSD(T)/cc-pVDZ: 1.1441 Å, 2146 cm⁻¹.
 - Dipole at 1.128 Å, cc-pVTZ: HF −0.245 D (wrong sign), B3LYP +0.119, CCSD +0.180 (expt +0.110, C⁻O⁺). B3LYP μ(1.10) = +0.216,
   μ(1.16) = +0.007 D, dμ/dr = −3.49 D/Å.
-- The last cell saves the 29-point CCSD(T) curve and B3LYP dipole curve for Lab 3 (30 s on 8 cores).
+- The last cell saves the 29-point CCSD(T) curve and B3LYP dipole curve for Part 3 (30 s on 8 cores).
 - *Teaching points:* the correlation energy is small on the scale of the total energy but as large as the chemistry; MP2 and CC
   are not variational; the near-perfect CCSD(T)/TZ frequency is partly cancellation (r_e still 0.004 Å long; QZ and core
   correlation shorten it): agreement is not convergence. HF's wrong-sign dipole shows how delicate small properties are. The
@@ -485,10 +489,10 @@ between those two extremes, the wavefunction ladder of §2.2, and applies them t
 
 Factor diagnoses for every numeric test: ×27.2114, ×6.28319, ×1000, and a sign flip.
 
-### Lab 3 (`comp03_CO_vibrations`): vibrational levels
+### Part 3 (`comp03_CO_vibrations`): vibrational levels
 10 checks (5 written). The finite-difference Hamiltonian is built by the student and tested on a harmonic oscillator first.
 
-**Theory in brief.** Lab 2 produced the CO curve; Lab 3 solves the second Born–Oppenheimer problem (§2.1) on it, quantum
+**Theory in brief.** Part 2 produced the CO curve; Part 3 solves the second Born–Oppenheimer problem (§2.1) on it, quantum
 mechanically and without the harmonic approximation.
 
 - *The Schrödinger equation as a matrix.* On a grid of points with spacing h, the second derivative becomes
@@ -522,7 +526,7 @@ mechanically and without the harmonic approximation.
 
 - *"Why measure the ZPE from the spline minimum?"* The ZPE is measured from the bottom of the well, and the true minimum
   lies between two grid points.
-- *"Why is the computed fundamental closer to experiment than the Lab 2 harmonic value?"* Lab 2's ν̃ is ω_e. The spectrometer
+- *"Why is the computed fundamental closer to experiment than the Part 2 harmonic value?"* Part 2's ν̃ is ω_e. The spectrometer
   measures the fundamental, ω_e − 2ω_e x_e, which is about 26 cm⁻¹ lower.
 - *"How fine must the grid be?"* Fine enough that halving h changes nothing that matters; the harmonic test shows the
   accuracy directly.
@@ -557,13 +561,13 @@ mechanically and without the harmonic approximation.
 
 Factor diagnoses for every numeric test: ×8065.54, ×1000, and a sign flip.
 
-### Lab 4 (`comp04_CO2_normal_modes`): normal modes and IR
+### Part 4 (`comp04_CO2_normal_modes`): normal modes and IR
 12 checks (6 written).
 
 **Theory in brief.** The step from a diatomic to a polyatomic molecule: one curve becomes a 9-dimensional surface, and one
 frequency becomes a set of normal modes.
 
-- *Geometry.* Minimize E(r) for linear CO₂ (one parameter by symmetry) with B3LYP/def2-SVP, the method used for Labs 4–7
+- *Geometry.* Minimize E(r) for linear CO₂ (one parameter by symmetry) with B3LYP/def2-SVP, the method used for Parts 4–7
   because it is fast enough for hundreds of points.
 - *The Hessian.* Hᵢⱼ = ∂²E/∂xᵢ∂xⱼ over the 9 Cartesian coordinates. PySCF computes it analytically. Students check one
   element with a three-point finite difference of energies, [E(+h) − 2E(0) + E(−h)]/h²: the habit of verifying a
@@ -591,7 +595,7 @@ frequency becomes a set of normal modes.
 | 3 normal modes | mass-weight, diagonalize, convert to cm⁻¹; animate the modes | normal modes as independent oscillators; 3N − 5; why there are two bends; zero modes as a built-in check |
 | 4 intensities | project the dipole derivatives onto the modes | IR activity = a dipole that *changes*; symmetry selection rules; mutual exclusion |
 | 5 greenhouse | Planck curve per wavenumber; find its peak | why CO₂'s bend matters for climate, and N₂ and O₂ do not |
-| 6 save | save geometry, modes and frequencies | the input for sampling in Lab 5 |
+| 6 save | save geometry, modes and frequencies | the input for sampling in Part 5 |
 
 **Questions students ask**
 
@@ -632,15 +636,15 @@ frequency becomes a set of normal modes.
 
 Factor diagnoses for every numeric test: ×27.2114, ×97.1744, ×0.529177, ×0.280028, and a sign flip.
 
-### Lab 5 (`comp05_CO2_ML_surface`): a machine-learned surface
+### Part 5 (`comp05_CO2_ML_surface`): a machine-learned surface
 11 checks (5 written). Students compute 100 test points (25 s on 8 cores, about a minute on 2; `N_TEST = 30` if short of time);
 training uses the 320 provided points, so everyone has the same training set and an honest held-out test.
 
-**Theory in brief.** The machine-learning ideas are in §2.5; this lab makes each of them concrete.
+**Theory in brief.** The machine-learning ideas are in §2.5; this part makes each of them concrete.
 
 - *Sampling.* Training geometries should cover the region the dynamics will visit. Displacing along the normal modes with
   a random energy εₖ in each mode, at amplitude Qₖ = √(2εₖ)/ωₖ, produces physically sensible distortions. A total of up to
-  0.6 eV is far more than the vibrational energy at 300 K (4 modes × kT ≈ 0.1 eV), so the surface covers Lab 6's 300 K runs
+  0.6 eV is far more than the vibrational energy at 300 K (4 modes × kT ≈ 0.1 eV), so the surface covers Part 6's 300 K runs
   comfortably. At 1500 K (≈ 0.5 eV) the dynamics approach the edge of the sampled region. Projecting a sampled
   geometry back onto the modes must return exactly the energy that was put in, and the check tests this.
 - *Features.* The energy is invariant to translation, rotation and swapping the two O atoms. The features (r₁, r₂, cos θ)
@@ -655,7 +659,7 @@ training uses the 320 provided points, so everyone has the same training set and
 - *Validation.* Three tests: the RMS error on held-out points (0.02 meV here, far below what matters for spectra); a
   learning curve (the error vs the number of training points, which shows when more data stops helping); and the physical
   test that the GP's harmonic frequencies match DFT's.
-- *The dipole model.* The IR spectrum in Lab 6 needs μ at every step. The lab uses a physical model with few parameters rather
+- *The dipole model.* The IR spectrum in Part 6 needs μ at every step. The lab uses a physical model with few parameters rather
   than a second GP: partial charges on the O atoms, μ = q₁**b**₁ + q₂**b**₂, where the charges depend linearly on the
   geometry. Because μ is then linear in the four coefficients **c**, ordinary least squares fits them. The geometry
   dependence of the charges is the **charge flux**. With the fitted **c**, it contributes about three-quarters of ∂μ/∂Q₃,
@@ -670,9 +674,9 @@ training uses the 320 provided points, so everyone has the same training set and
 | 3 GP fit | fit the GP; test RMS on unseen data | interpolation with uncertainty; test error, not training error, measures a model |
 | 4 learning curve | (run) error vs training-set size | how much data is enough; diminishing returns |
 | 5 extrapolation | (run) a bond-stretch cut beyond the data | ML potentials fail outside their data; σ warns you |
-| 6 harmonic check | Hessian of the GP surface → frequencies vs Lab 4 | validate a model on a physical quantity it was not trained on directly |
+| 6 harmonic check | Hessian of the GP surface → frequencies vs Part 4 | validate a model on a physical quantity it was not trained on directly |
 | 7 dipole model | least-squares fit of the bond-charge model | a small physical model can beat a black box; charge flux explains IR intensities |
-| 8 save | save the surface and the dipole model | the input for MD in Lab 6 |
+| 8 save | save the surface and the dipole model | the input for MD in Part 6 |
 
 **Questions students ask**
 
@@ -689,12 +693,12 @@ training uses the 320 provided points, so everyone has the same training set and
 - Fitted kernel ≈ 383² RBF(ℓ = 12.6, 12.6, 228) + 10⁻⁶ white noise. Test RMS 0.022 meV (0.17 cm⁻¹); mean GP σ 0.165 meV (the
   GP is cautious, about 8× its actual error). Learning curve 0.21, 0.13, 0.038, 0.027, 0.022 meV for 20–320 points.
 - GP harmonic frequencies − DFT: +0.1 (bend), −0.5 (ν₁), +4.9 cm⁻¹ (ν₃). The ν₃ difference matches the 0.45 % grid-motion term
-  of Lab 4: the GP was fitted to energies, so it agrees with the finite-difference Hessian, not the analytic one.
+  of Part 4: the GP was fitted to energies, so it agrees with the finite-difference Hessian, not the analytic one.
 - Dipole model c = (−0.2714, −0.1549, +0.6024, +0.0340); test RMS 0.0134 D (RMS dipole 0.47 D).
 - *Teaching points:* invariance and permutation symmetry in the features; cos θ rather than θ; test vs training error;
   extrapolation (the bond-stretch cut); charge flux explaining the strong ν₃.
 - *Implementation note:* the WhiteKernel lower bound of 10⁻⁶ is deliberate. With a smaller bound the GP is ill-conditioned and
-  its µeV round-off noise, amplified by finite-difference forces, shows up as energy drift in Lab 6.
+  its µeV round-off noise, amplified by finite-difference forces, shows up as energy drift in Part 6.
 
 **Checks** and the typical mistakes they recognise
 
@@ -714,10 +718,10 @@ training uses the 320 provided points, so everyone has the same training set and
 
 Factor diagnoses for every numeric test: ×1000, ×27.2114, and a sign flip.
 
-### Lab 6 (`comp06_CO2_MD_IR`): molecular dynamics and the IR spectrum
+### Part 6 (`comp06_CO2_MD_IR`): molecular dynamics and the IR spectrum
 13 checks (7 written).
 
-**Theory in brief.** The surface from Lab 5 now drives classical dynamics (§2.6), and the spectrum is read from the motion
+**Theory in brief.** The surface from Part 5 now drives classical dynamics (§2.6), and the spectrum is read from the motion
 instead of computed from the Hessian.
 
 - *Forces.* F = −∇E. The lab takes central finite differences of the GP energy: 18 energy evaluations per step, all in one
@@ -747,15 +751,15 @@ instead of computed from the Hessian.
 | 2 velocity Verlet | write the integrator; a 200 fs test run | Newton's equations step by step; energy conservation as the test of an MD code |
 | 3 time step | energy fluctuation vs Δt on a log–log plot | the error scales as Δt² (second order); choose Δt from the fastest vibration |
 | 4 trajectory | (run) 10 ps at 300 K, and the 3-D movie | what a vibrating, rotating molecule actually does; energy flowing between modes |
-| 5 spectrum | write `ir_spectrum`; find the band positions; compare with Lab 4's sticks | the spectrum as the Fourier transform of μ(t); selection rules survive anharmonic motion |
+| 5 spectrum | write `ir_spectrum`; find the band positions; compare with Part 4's sticks | the spectrum as the Fourier transform of μ(t); selection rules survive anharmonic motion |
 | 6 averaging | (run) 24 trajectories; P–R separation | band shapes come from rotation and thermal averaging; connect with the rotational spectroscopy of the lecture course |
 | 7 a hot molecule | (run) 1500 K | temperature effects: anharmonic shifts and broadening; the limit of the training data |
 
 **Questions students ask**
 
 - *"Why isn't the MD band at the experimental 2349 cm⁻¹?"* Two separate effects: the B3LYP surface itself is about 5 % too
-  stiff for ν₃ (Lab 4), and classical MD at 300 K gives roughly the harmonic frequency of the surface rather than the
-  quantum fundamental (no zero-point energy, Lab 3).
+  stiff for ν₃ (Part 4), and classical MD at 300 K gives roughly the harmonic frequency of the surface rather than the
+  quantum fundamental (no zero-point energy, Part 3).
 - *"Why is the energy not exactly constant?"* No finite time step is exact. Verlet's energy oscillates around the true
   value, and the oscillation shrinks as Δt².
 - *"Where is the Q branch?"* For ν₃ (a Σ–Σ parallel band) ΔJ = 0 is forbidden. The bend is a perpendicular (Π–Σ) band and
@@ -773,8 +777,8 @@ instead of computed from the Hessian.
 - 24 × 4 ps averages: ν₃ shows P and R branches about 20 cm⁻¹ apart (classical estimate 2.36√(BT) = 26 cm⁻¹). At 1500 K the bands
   broaden and red-shift strongly.
 - *Teaching points:* selection rules survive anharmonic dynamics (they come from symmetry); classical MD has no zero-point energy,
-  so at low T it gives near-harmonic positions, not quantum fundamentals (compare Lab 3); rotation shapes bands; the 1500 K
-  run approaches the edge of the 0.6 eV sampling of Lab 5.
+  so at low T it gives near-harmonic positions, not quantum fundamentals (compare Part 3); rotation shapes bands; the 1500 K
+  run approaches the edge of the 0.6 eV sampling of Part 5.
 - *Extension for strong students:* the analytic GP gradient (chain rule through the features), or a Langevin thermostat.
 
 **Checks** and the typical mistakes they recognise
@@ -797,10 +801,10 @@ instead of computed from the Hessian.
 
 Factor diagnoses for every numeric test: ×1000, and a sign flip.
 
-### Lab 7 (`comp07_project`): the project
+### Part 7 (`comp07_project`): the project
 12 checks (5 written).
 
-**Theory in brief.** No new theory: the project applies Labs 4–6 to a new molecule, which is what makes it a test of
+**Theory in brief.** No new theory: the project applies Parts 4–6 to a new molecule, which is what makes it a test of
 understanding rather than of following steps. What changes from CO₂:
 
 - *Lower symmetry.* N₂O, OCS and HCN have different outer atoms, so they have no centre of inversion. Every mode is then
@@ -810,7 +814,7 @@ understanding rather than of following steps. What changes from CO₂:
   to optimize. Their features and swap symmetry are like CO₂'s.
 - *Light atoms.* HCN and H₂O contain X–H stretches above 3000 cm⁻¹ (periods near 10 fs), so the MD time step drops to
   0.25 fs; anharmonicity is also much larger.
-- *The geometry is optimized with analytic gradients* (BFGS) instead of the one-parameter scan of Lab 4.
+- *The geometry is optimized with analytic gradients* (BFGS) instead of the one-parameter scan of Part 4.
 - *Comparison with experiment* is like with like (§2.3): harmonic DFT vs observed fundamentals differ by several percent for
   stretches. Students should say which effect they are seeing rather than calling every difference "error".
 
@@ -839,7 +843,7 @@ the test error and dipole model are sensible; the forces match a finite differen
   1 cm⁻¹; dipole RMS 0.020 D; 2 ps energy fluctuation 0.69 meV; MD 300 K peaks 607, 1380, 2404 cm⁻¹. B3LYP/def2-SVP
   overestimates ν₃ by 9 % and gives a dipole of only 0.006 D (expt 0.16 D): a known difficulty of DFT for N₂O and a good
   discussion point.
-- From the earlier version of this lab (2 cores): CS₂ r = 1.562 Å; 405 (×2), 683, 1585 cm⁻¹ (expt 397, 658, 1535);
+- From the earlier version of this part (2 cores): CS₂ r = 1.562 Å; 405 (×2), 683, 1585 cm⁻¹ (expt 397, 658, 1535);
   2 × 1.2, 0, 528 km/mol. H₂O r = 0.967 Å, 103.1°; 1639, 3792, 3887 cm⁻¹ (expt 1595, 3657, 3756); 56, 5, 27 km/mol.
   Compute on 2 cores: N₂O ≈ 5.5 min, H₂O ≈ 7 min, CS₂ and SO₂ ≈ 9 min.
 - To run the instructor notebook for another molecule, set `LAB_SYSTEM=H2O` (etc.) in the environment before
@@ -867,10 +871,10 @@ Factor diagnoses for every numeric test: ×27.2114, ×0.529177, and a sign flip.
 
 ## 7. Assessment
 
-Suggested weights (also in the student handout): Labs 1–6 40 %, the project lab 25 %, the project abstract 20 %, figures 15 %.
-`lab.score()` and the submission give each lab's check score; the written answers arrive with the submission and in the PDF.
+Suggested weights (also in the student handout): Parts 1–6 40 %, the project (Part 7) 25 %, the project abstract 20 %, figures 15 %.
+`lab.score()` and the submission give each part's check score; the written answers arrive with the submission and in the PDF.
 
-**Lab abstracts and conclusions (each lab).** Look for the purpose, the methods named, the student's own numbers with the
+**Abstracts and conclusions (each part).** Look for the purpose, the methods named, the student's own numbers with the
 reference beside them, and a conclusion that follows from the numbers. The sample answers in the instructor notebooks show the
 expected level.
 
@@ -900,9 +904,9 @@ its own (4), one clear message per figure (2).
 | a written-answer check fails although the cell is filled | the notebook isn't saved (the check reads the saved file); or the student typed into the question cell instead of the cell below |
 | 3-D viewer is blank | py3Dmol not installed (the matplotlib fallback should appear), or JavaScript blocked; reload |
 | SCF does not converge | a sampled geometry is too distorted; use a smaller `E_MAX`, or skip the point |
-| MD energy grows steadily | time step too large for the fastest mode, or forces with the wrong sign or units (the Lab 6/7 checks catch both) |
+| MD energy grows steadily | time step too large for the fastest mode, or forces with the wrong sign or units (the Part 6/7 checks catch both) |
 | MD spectrum empty or at the wrong frequency | dipole not mean-subtracted, frequency axis not divided by c, or the wrong saved time step |
-| "using the reference copy in data/" | the earlier lab's result is missing from `comp_chem/results/`; harmless, the lab continues |
+| "using the reference copy in data/" | the earlier part's result is missing from `comp_chem/results/`; harmless, the lab continues |
 | everything is slow | `OMP_NUM_THREADS` too high on a shared node, or several students on one node; stagger the sampling steps |
 | GP `ConvergenceWarning`s about kernel bounds | harmless; check the test error |
 
@@ -916,8 +920,8 @@ Source markers: a line ending `# SOLUTION` becomes `x = ...` (or `return ...`) f
 become `ANSWER` for students and a sample answer for instructors; `# %% [markdown] instructor` cells appear only in the
 instructor notebook; the first line `# LAB` makes the source a course-format lab folder.
 
-The fallback data in `data/` came from reference runs: `co_ccsdt_curve.npz` (Lab 2's last cell), `co2_harmonic.npz` (Lab 4)
-and `co2_b3lyp_samples.npz` (320 sampled points, as in Lab 5).
+The fallback data in `data/` came from reference runs: `co_ccsdt_curve.npz` (Part 2's last cell), `co2_harmonic.npz` (Part 4)
+and `co2_b3lyp_samples.npz` (320 sampled points, as in Part 5).
 
 After changing a computational step, re-run the lab and update the affected answer values in its key (each test's value can be
 printed from the executed notebook). A wrong answer that students make often deserves a `wrong` entry with its own feedback;
@@ -925,20 +929,20 @@ test it by making the mistake yourself in the instructor notebook and running th
 
 ## 10. Further reading
 
-For instructors who want more depth than §2, in rough order of usefulness for these labs:
+For instructors who want more depth than §2, in rough order of usefulness for these parts:
 
 - **Atkins' Physical Chemistry**, Topics 8A (hydrogenic atoms), 9B–9F (MO theory from H₂⁺ to computational chemistry),
-  11C–11D (vibrational spectra of diatomics, including rotation–vibration bands, and of polyatomics). The level the labs are written to.
+  11C–11D (vibrational spectra of diatomics, including rotation–vibration bands, and of polyatomics). The level the parts are written to.
 - **C. J. Cramer, *Essentials of Computational Chemistry*** (Wiley, 2nd ed.), the chapters on Hartree–Fock, correlated
   methods, DFT and basis sets. A clear, practical account of the ladder and its costs.
 - **A. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*** (Dover). The classic derivation of HF and CI, including H₂ in a
-  minimal basis, the same system as Lab 1.
+  minimal basis, the same system as Part 1.
 - **E. B. Wilson, J. C. Decius and P. C. Cross, *Molecular Vibrations*** (Dover). Normal modes, the mass-weighted
-  Hessian and IR intensities (Lab 4).
+  Hessian and IR intensities (Part 4).
 - **C. E. Rasmussen and C. K. I. Williams, *Gaussian Processes for Machine Learning*** (MIT Press, free online), Chapter 2;
-  and **V. L. Deringer et al., *Chem. Rev.* 121, 10073 (2021)**, on GP potentials in chemistry (Lab 5).
+  and **V. L. Deringer et al., *Chem. Rev.* 121, 10073 (2021)**, on GP potentials in chemistry (Part 5).
 - **D. Frenkel and B. Smit, *Understanding Molecular Simulation*** (Academic Press), Chapter 4 (integrators, energy
-  conservation); **D. A. McQuarrie, *Statistical Mechanics***, Chapter 21 (spectra from time-correlation functions) (Lab 6).
+  conservation); **D. A. McQuarrie, *Statistical Mechanics***, Chapter 21 (spectra from time-correlation functions) (Part 6).
 - **PySCF documentation**, https://pyscf.org, for everything the code calls.
 
-The **📚 References** cell at the end of each lab lists the sources cited in that lab.
+The **📚 References** cell at the end of each part lists the sources cited in that part.

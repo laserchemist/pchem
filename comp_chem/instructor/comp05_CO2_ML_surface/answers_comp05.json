@@ -1,6 +1,6 @@
 {
   "lab": "comp05",
-  "about": "Answer key for Computational Lab 5 (pchem_check.py). Reference values: instructor run (B3LYP/def2-SVP test set, seed 2024). Edit this plain copy in src/; the build tool encodes the students' copy.",
+  "about": "Answer key for Computational Lab, Part 5 (pchem_check.py). Reference values: instructor run (B3LYP/def2-SVP test set, seed 2024). Edit this plain copy in src/; the build tool encodes the students' copy.",
   "common_mistakes": [
     {
       "factor": 1000,

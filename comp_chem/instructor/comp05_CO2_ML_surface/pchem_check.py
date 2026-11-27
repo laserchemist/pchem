@@ -112,7 +112,7 @@ def encode_key(key):
     lab = key.get("lab", "")
     raw = zlib.compress(json.dumps(key, ensure_ascii=False).encode("utf-8"), 9)
     return {"format": KEY_FORMAT, "lab": lab,
-            "note": "Answer key for this lab's checks, encoded. Run the checks from the notebook.",
+            "note": "Answer key for this part's checks, encoded. Run the checks from the notebook.",
             "data": base64.b64encode(_scramble(raw, lab)).decode("ascii")}
 
 
@@ -453,7 +453,7 @@ class Checker:
                 for q, spec in self.checks.items() if "open" in spec}
 
     def submit(self, name, lab_id):
-        """Show the course's Submit button (shared-public/lab_submit.py) with this lab's score and written answers.
+        """Show the course's Submit button (shared-public/lab_submit.py) with this part's score and written answers.
 
         The written answers (abstract, conclusions, discussions) are read from the saved notebook when the
         button is clicked, so they are the latest saved version."""

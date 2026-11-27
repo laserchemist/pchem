@@ -1,12 +1,12 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 2: Ab Initio Theory and Basis Sets — Carbon Monoxide
+# # Computational Lab, Part 2: Ab Initio Theory and Basis Sets — Carbon Monoxide
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
-# In Lab 1 you saw that Hartree–Fock misses the **correlation energy**, and that full CI, which recovers all of it, is
+# In Part 1 you saw that Hartree–Fock misses the **correlation energy**, and that full CI, which recovers all of it, is
 # impossible beyond a few electrons. DFT gave good results for O₂, but there is no systematic way to improve a functional.
 # **Ab initio** ("from the beginning") wavefunction methods form a *hierarchy*: each level adds more of the physics the
-# previous one left out, at a higher cost. In this lab you climb that hierarchy for carbon monoxide and watch the results
+# previous one left out, at a higher cost. In this part you climb that hierarchy for carbon monoxide and watch the results
 # converge toward experiment:
 #
 # 1. the **energy** of CO with Hartree–Fock, MP2, CCSD and CCSD(T), and the **correlation energy** each recovers;
@@ -16,7 +16,7 @@
 #    infrared light.
 #
 # CO is a good test: it has a triple bond, its stretch is a strong IR absorber (2143 cm⁻¹), and its dipole moment (0.11 D)
-# is tiny and points the "wrong" way. The curve you compute here is the starting point for Lab 3.
+# is tiny and points the "wrong" way. The curve you compute here is the starting point for Part 3.
 #
 # Most answers are one line. Stuck? Open the 💡 **Hint** under each question. Cells marked *"Just run this cell"* hold
 # code you don't need to read. Some cells take a minute: a `[*]` next to a cell means it is still running.
@@ -57,7 +57,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -80,12 +80,12 @@ ver = '2026Comp02V1'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -97,23 +97,23 @@ ensure_packages()
 # `numpy`, `matplotlib` and five parts of PySCF: `gto` (molecules and basis sets), `scf` (Hartree–Fock), `mp` (MP2),
 # `cc` (coupled cluster) and `dft`. `labkit` is this course's small helper package (unit constants, atomic masses,
 # a 3-D viewer); it lives in the folder above this one.
-# The last lines load this lab's **answer checks**: after each question, run `lab.check(...)`. A ✅ means you got it;
+# The last lines load this part's **answer checks**: after each question, run `lab.check(...)`. A ✅ means you got it;
 # a ❌ tells you what to fix. Fix the cell and run the check again, as often as you like: there is no penalty for trying.
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import time
 import numpy as np
 %matplotlib inline
 import matplotlib.pyplot as plt
 from pyscf import gto, scf, mp, cc, dft
-for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
 import labkit as lk
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp02.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp02.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp02', 'answers_comp02.json')
 
@@ -235,7 +235,7 @@ lab.check('1.2')
 # 1. The correlation energy is a few eV, only about 0.3 % of the total energy. Why does it still matter for chemistry?
 #    Compare it with the CO bond energy (11.1 eV) and with one vibrational quantum of CO (0.27 eV).
 # 2. Is the order of the correlation energies (MP2, CCSD, CCSD(T)) what you expected from the table? Is a more negative
-#    correlation energy always "better"? (Think about the variational principle from Lab 1: are these methods variational?)
+#    correlation energy always "better"? (Think about the variational principle from Part 1: are these methods variational?)
 # </font>
 #
 # ---
@@ -255,7 +255,7 @@ lab.check('1.3d')
 # %% [markdown]
 # ### 2.1 From a curve to a vibrational wavenumber
 # Near the minimum, the curve is fitted by a polynomial in $x = r - r_0$. Its minimum gives the bond length $r_e$, and its
-# **curvature** there is the force constant $k = d^2E/dr^2$. As in Lab 1, the harmonic wavenumber is
+# **curvature** there is the force constant $k = d^2E/dr^2$. As in Part 1, the harmonic wavenumber is
 #
 # $$ \tilde\nu_e = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}} . $$
 #
@@ -496,7 +496,7 @@ lab.check('4.2')
 # 1. Which methods get the **sign** of the dipole right? What does it tell you that Hartree–Fock gets even the direction wrong
 #    for such a small property?
 # 2. The *value* of μ at $r_e$ is tiny, yet CO absorbs strongly at 2143 cm⁻¹. Which quantity controls the IR intensity?
-#    Compare with O₂ in Lab 1.
+#    Compare with O₂ in Part 1.
 # </font>
 #
 # ---
@@ -511,13 +511,13 @@ lab.check('4.2')
 lab.check('4.3d')
 
 # %% [markdown]
-# ## 5. Save a Curve for Lab 3
-# **Just run the cell below** (about a minute). Lab 3 solves the vibrational Schrödinger equation on the CCSD(T) curve, over
+# ## 5. Save a Curve for Part 3
+# **Just run the cell below** (about a minute). Part 3 solves the vibrational Schrödinger equation on the CCSD(T) curve, over
 # a wider range of bond lengths, with the B3LYP dipole curve for the intensities. The file goes into `comp_chem/results/`,
-# where Lab 3 looks for it.
+# where Part 3 looks for it.
 
 # %%
-# Just run this cell: the CCSD(T)/cc-pVTZ curve and B3LYP dipole curve from 0.90 to 1.60 Å, saved for Lab 3
+# Just run this cell: the CCSD(T)/cc-pVTZ curve and B3LYP dipole curve from 0.90 to 1.60 Å, saved for Part 3
 r_wide = np.linspace(0.90, 1.60, 29)
 t = time.time()
 E_wide = np.array([co_energy(r, "ccsd(t)", "cc-pvtz") for r in r_wide])
@@ -565,7 +565,7 @@ with open("questionsComp02.json", "r") as f:
 # ### <font color=blue> **Question 6. Conclusions.** </font>
 # <div style="border:2px solid #1f4e79; border-radius:8px; padding:10px 14px; background:#f3f7fb; color:#1a1a1a;">
 #
-# Write the **Conclusions** of this lab in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
+# Write the **Conclusions** of this part in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
 # from the summary table. Address:
 #
 # 1. How each step up the ladder (HF → MP2 → CCSD(T)) changed r_e and ν̃e, and why.
@@ -577,7 +577,7 @@ with open("questionsComp02.json", "r") as f:
 # ---
 
 # %% [markdown] answer
-# Electron correlation lengthens and softens the CO bond: Hartree–Fock gives 1.105 Å and 2425 cm⁻¹, far from experiment (1.1283 Å, 2169.8 cm⁻¹), because it leaves out the mixing of π*/σ* configurations that lets the electrons avoid each other. MP2 overcorrects (1.135 Å, 2138 cm⁻¹) and CCSD(T) is closest (1.133 Å, 2171 cm⁻¹). The basis set matters as much as the method: CCSD(T)/cc-pVDZ gives 1.144 Å and 2146 cm⁻¹, and the DZ → TZ trend shows that the TZ result is not yet converged; its excellent frequency is partly cancellation. The dipole moment is the clearest warning: Hartree–Fock gets even the sign wrong (−0.24 D), B3LYP and CCSD get the observed C⁻O⁺ polarity. Its derivative, −3.5 D/Å, makes the CO stretch a strong infrared absorber despite the tiny dipole. I trust the CCSD(T)/cc-pVTZ curve most; the next test would be cc-pVQZ (and core correlation) to confirm convergence, and the vibrational levels on this curve (Lab 3) to compare with the measured fundamental rather than ν̃e.
+# Electron correlation lengthens and softens the CO bond: Hartree–Fock gives 1.105 Å and 2425 cm⁻¹, far from experiment (1.1283 Å, 2169.8 cm⁻¹), because it leaves out the mixing of π*/σ* configurations that lets the electrons avoid each other. MP2 overcorrects (1.135 Å, 2138 cm⁻¹) and CCSD(T) is closest (1.133 Å, 2171 cm⁻¹). The basis set matters as much as the method: CCSD(T)/cc-pVDZ gives 1.144 Å and 2146 cm⁻¹, and the DZ → TZ trend shows that the TZ result is not yet converged; its excellent frequency is partly cancellation. The dipole moment is the clearest warning: Hartree–Fock gets even the sign wrong (−0.24 D), B3LYP and CCSD get the observed C⁻O⁺ polarity. Its derivative, −3.5 D/Å, makes the CO stretch a strong infrared absorber despite the tiny dipole. I trust the CCSD(T)/cc-pVTZ curve most; the next test would be cc-pVQZ (and core correlation) to confirm convergence, and the vibrational levels on this curve (Part 3) to compare with the measured fundamental rather than ν̃e.
 
 # %% [markdown]
 # ---
@@ -587,14 +587,14 @@ with open("questionsComp02.json", "r") as f:
 
 # %% [markdown]
 # ### <font color=blue> **Question 7.** </font>
-# At the end of each lab, please include a reflection.
-# * How did this lab go? Was it clear what each calculation was doing?
+# At the end of each part, please include a reflection.
+# * How did this part go? Was it clear what each calculation was doing?
 # * Which part of the Python was new to you, and which part was most useful?
 # * Did you use the hints? Which questions needed them?
 # * Were there questions you found especially challenging that you would like your instructor to review in class?
 # * How long did the lab take you to complete?
 #
-# **Use the markdown cell below this one and write your reflection on this lab.**
+# **Use the markdown cell below this one and write your reflection on this part.**
 #
 # ---
 
@@ -636,9 +636,9 @@ lab.check('7d')
 #    *not checked*: go back, fix it, and run its check again.
 # 3. 📨 **Click Submit Lab.** This records your score, your abstract, your conclusions and your discussion answers under your
 #    JupyterHub username. You can submit again after making changes; the latest submission counts.
-# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this lab's Canvas assignment.
+# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this part's Canvas assignment.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp02')

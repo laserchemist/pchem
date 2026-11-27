@@ -15,7 +15,7 @@
    {"answer": "Never", "correct": false, "feedback": "For identical outer atoms it builds in a real symmetry."},
    {"answer": "Only for bent molecules", "correct": false, "feedback": "The symmetry depends on which atoms are at the ends, not on the shape."}]},
  {"question": "Classical MD at 300 K gives band positions close to the harmonic ones, not the observed fundamentals. Why?", "type": "multiple_choice", "answers": [
-   {"answer": "Classical MD has no zero-point energy, so at low temperature the molecule stays near the bottom of the well, where the surface is nearly harmonic", "correct": true, "feedback": "Right: compare Lab 3, where the quantum levels sample the anharmonic surface even at v = 0."},
+   {"answer": "Classical MD has no zero-point energy, so at low temperature the molecule stays near the bottom of the well, where the surface is nearly harmonic", "correct": true, "feedback": "Right: compare Part 3, where the quantum levels sample the anharmonic surface even at v = 0."},
    {"answer": "The MD time step is too large", "correct": false, "feedback": "A suitable step conserves energy; it doesn't shift the bands."},
    {"answer": "The GP surface is harmonic", "correct": false, "feedback": "The GP learns the full anharmonic DFT surface."},
    {"answer": "MD can't include rotation", "correct": false, "feedback": "It does; that is where the P and R branches come from."}]}

@@ -1,15 +1,15 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 1: From the Hydrogen Atom to O₂
+# # Computational Lab, Part 1: From the Hydrogen Atom to O₂
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
-# In this lab you will run quantum chemistry calculations with [PySCF](https://pyscf.org), a free Python package.
+# In this part you will run quantum chemistry calculations with [PySCF](https://pyscf.org), a free Python package.
 # You will start with systems whose **exact** answer is known, so that you can see how close a calculation gets and why.
 # Then you will move to a molecule where no exact answer is possible:
 #
 # 1. the **hydrogen atom** (one electron): you will plot its exact radial wavefunctions, then see how well sums of
-#    **Gaussian functions**, the building blocks of every basis set in this lab, can imitate them;
-# 2. the **variational principle**, the rule that makes every calculation in this lab possible: no approximate wavefunction
+#    **Gaussian functions**, the building blocks of every basis set in this part, can imitate them;
+# 2. the **variational principle**, the rule that makes every calculation in this part possible: no approximate wavefunction
 #    can have an energy below the true one. You will use it the way Egil Hylleraas did in 1928–29;
 # 3. **H₂⁺** (one electron, two nuclei): the simplest chemical bond, also solved exactly. You will plot its bonding and
 #    antibonding wavefunctions along the bond;
@@ -58,7 +58,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -81,12 +81,12 @@ ver = '2026Comp01V3'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -98,13 +98,13 @@ ensure_packages()
 # `numpy` for math on arrays, `matplotlib` for plots, `math` for counting, `eigh` from SciPy to find the energies and
 # orbitals of a one-electron problem, and four parts of PySCF:
 # `gto` (molecules and basis sets), `scf` (Hartree–Fock), `fci` (full configuration interaction) and `dft` (density functional theory).
-# The last lines load this lab's **answer checks**: after each question, run `lab.check(...)`. A ✅ means you got it;
+# The last lines load this part's **answer checks**: after each question, run `lab.check(...)`. A ✅ means you got it;
 # a ❌ tells you what to fix, often naming the exact slip (a missing unit conversion, a sign, an index instead of a value).
 # Fix the cell and run the check again, as often as you like: there is no penalty for trying.
 # Every attempt is recorded, and `lab.score()` at the end shows your score.
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import numpy as np
 import math
 %matplotlib inline
@@ -112,7 +112,7 @@ import matplotlib.pyplot as plt
 from scipy.linalg import eigh
 from pyscf import gto, scf, fci, dft
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp01.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp01.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp01', 'answers_comp01.json')
 
@@ -129,7 +129,7 @@ name = 'Instructor'  # SOLUTION
 # [CODATA 2018 (NIST)](https://physics.nist.gov/cuu/Constants/).
 
 # %%
-# Constants used in this lab
+# Constants used in this part
 HARTREE_TO_EV = 27.211386        # eV per hartree
 BOHR_TO_ANG   = 0.529177         # Å per bohr
 HARTREE_TO_J  = 4.3597447e-18    # J per hartree
@@ -1295,7 +1295,7 @@ lab.check('6.5d')
 
 # %% [markdown]
 # ### 📋 Summary of your results
-# **Just run the cell below.** It collects your results in one table; you will refer to it in the next lab and in your abstract.
+# **Just run the cell below.** It collects your results in one table; you will refer to it in the next part and in your abstract.
 
 # %%
 # Just run this cell: summary table
@@ -1330,7 +1330,7 @@ with open("questionsComp01.json", "r") as f:
 # ### <font color=blue> **Question 7. Conclusions.** </font>
 # <div style="border:2px solid #1f4e79; border-radius:8px; padding:10px 14px; background:#f3f7fb; color:#1a1a1a;">
 #
-# Write the **Conclusions** of this lab in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
+# Write the **Conclusions** of this part in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
 # from the summary table. Address:
 #
 # 1. What the variational principle guarantees, and how you saw it at work (Gaussians for H, ζ for He, LCAO against cc-pVTZ for H₂⁺).
@@ -1342,7 +1342,7 @@ with open("questionsComp01.json", "r") as f:
 # ---
 
 # %% [markdown] answer
-# The variational principle held in every wavefunction calculation: one Gaussian gave −0.4244 Eh for H, and each added Gaussian lowered the energy towards −0.5 Eh without passing it; the single-ζ trial function for He gave −2.848 Eh, above the exact −2.9037 Eh; and for H₂⁺ the two-function LCAO curve lies everywhere above the cc-pVTZ curve, which lies just above the exact one. For one-electron systems the only error is the basis set, and cc-pVTZ already reproduces the exact H₂⁺ bond (1.057 Å, 2.79 eV against 2.793 eV). With two electrons, Hartree–Fock's average field misses the correlation energy: it underbinds H₂ by 1.1 eV and fails completely at dissociation, while full CI (4.70 eV, 4409 cm⁻¹) agrees with the exact 4.748 eV and 4401 cm⁻¹ to within the basis-set error. Full CI is impossible for O₂, and B3LYP gives a qualitatively correct, paramagnetic triplet ground state and a zero dipole, with R_e within 0.01 Å but ν̃e 7 % and D_e 6 % too high. The H₂⁺ and H₂ full-CI results are the most trustworthy because they can be converged towards the exact answer and checked against it; the O₂ DFT numbers are the least, because DFT is neither variational nor systematically improvable. A natural next step is CCSD(T) for O₂ (or CO, in the next lab) to test how much of the B3LYP error is due to the functional.
+# The variational principle held in every wavefunction calculation: one Gaussian gave −0.4244 Eh for H, and each added Gaussian lowered the energy towards −0.5 Eh without passing it; the single-ζ trial function for He gave −2.848 Eh, above the exact −2.9037 Eh; and for H₂⁺ the two-function LCAO curve lies everywhere above the cc-pVTZ curve, which lies just above the exact one. For one-electron systems the only error is the basis set, and cc-pVTZ already reproduces the exact H₂⁺ bond (1.057 Å, 2.79 eV against 2.793 eV). With two electrons, Hartree–Fock's average field misses the correlation energy: it underbinds H₂ by 1.1 eV and fails completely at dissociation, while full CI (4.70 eV, 4409 cm⁻¹) agrees with the exact 4.748 eV and 4401 cm⁻¹ to within the basis-set error. Full CI is impossible for O₂, and B3LYP gives a qualitatively correct, paramagnetic triplet ground state and a zero dipole, with R_e within 0.01 Å but ν̃e 7 % and D_e 6 % too high. The H₂⁺ and H₂ full-CI results are the most trustworthy because they can be converged towards the exact answer and checked against it; the O₂ DFT numbers are the least, because DFT is neither variational nor systematically improvable. A natural next step is CCSD(T) for O₂ (or CO, in the next part) to test how much of the B3LYP error is due to the functional.
 
 # %% [markdown]
 # ---
@@ -1352,14 +1352,14 @@ with open("questionsComp01.json", "r") as f:
 
 # %% [markdown]
 # ### <font color=blue> **Question 8.** </font>
-# At the end of each lab, please include a reflection.
-# * How did this lab go? Was it clear what each calculation was doing?
+# At the end of each part, please include a reflection.
+# * How did this part go? Was it clear what each calculation was doing?
 # * Which part of the Python was new to you, and which part was most useful?
 # * Did you use the hints? Which questions needed them?
 # * Were there questions you found especially challenging that you would like your instructor to review in class?
 # * How long did the lab take you to complete?
 #
-# **Use the markdown cell below this one and write your reflection on this lab.**
+# **Use the markdown cell below this one and write your reflection on this part.**
 #
 # ---
 
@@ -1414,9 +1414,9 @@ lab.check('8d')
 #    *not checked*: go back, fix it, and run its check again.
 # 3. 📨 **Click Submit Lab.** This records your score, your abstract, your conclusions and your discussion answers under your
 #    JupyterHub username. You can submit again after making changes; the latest submission counts.
-# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this lab's Canvas assignment.
+# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this part's Canvas assignment.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp01')

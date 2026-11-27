@@ -1,10 +1,10 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 5: A Machine-Learned Potential Energy Surface for CO₂
+# # Computational Lab, Part 5: A Machine-Learned Potential Energy Surface for CO₂
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
-# The harmonic picture of Lab 4 is exact only for infinitesimal vibrations. To see how a real, warm molecule moves
-# (anharmonicity, rotation, energy flowing between modes) you will run **molecular dynamics** in Lab 6. MD needs the energy
+# The harmonic picture of Part 4 is exact only for infinitesimal vibrations. To see how a real, warm molecule moves
+# (anharmonicity, rotation, energy flowing between modes) you will run **molecular dynamics** in Part 6. MD needs the energy
 # and forces at every time step: 20 000 steps × 0.7 s per DFT calculation is about 4 hours. Instead you will **learn** the
 # surface from a few hundred DFT calculations, and evaluate it in microseconds.
 #
@@ -18,7 +18,7 @@
 # 3. **Judge the fit on data it has never seen** (a held-out test set), not on its training error.
 # 4. **Check physical quantities**, such as the harmonic frequencies, against the reference calculation.
 #
-# This lab uses the normal modes you saved in Lab 4 (or a reference copy).
+# This part uses the normal modes you saved in Part 4 (or a reference copy).
 #
 # <br>**<center>Learning Goals**
 #
@@ -56,7 +56,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -79,12 +79,12 @@ ver = '2026Comp05V1'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -93,10 +93,10 @@ ensure_packages()
 
 # %% [markdown]
 # ### 🧰 Standard imports
-# `numpy`, `matplotlib`, PySCF, scikit-learn's Gaussian process, and `labkit`. The last lines load this lab's **answer checks**.
+# `numpy`, `matplotlib`, PySCF, scikit-learn's Gaussian process, and `labkit`. The last lines load this part's **answer checks**.
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import time, pickle
 import numpy as np
 %matplotlib inline
@@ -104,13 +104,13 @@ import matplotlib.pyplot as plt
 from pyscf import gto, dft
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
-for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
 import labkit as lk
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp05.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp05.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp05', 'answers_comp05.json')
 
@@ -122,11 +122,11 @@ lab = Checker('comp05', 'answers_comp05.json')
 name = 'Instructor'  # SOLUTION
 
 # %% [markdown]
-# **Just run the cell below.** It loads the geometry and normal modes from Lab 4 and defines `co2_energy_dipole(X)`, which
+# **Just run the cell below.** It loads the geometry and normal modes from Part 4 and defines `co2_energy_dipole(X)`, which
 # returns the B3LYP energy (eV) and dipole (D) at a geometry `X`.
 
 # %%
-# Just run this cell: Lab 4 results and the DFT reference calculation
+# Just run this cell: Part 4 results and the DFT reference calculation
 h = np.load(lk.find_result("co2_harmonic.npz"))
 symbols = [str(s) for s in h["symbols"]]
 X0, wn_dft, modes, masses = h["X0"], h["wn"], h["modes"], h["masses"]
@@ -379,7 +379,7 @@ lab.check('5.1d')
 # %% [markdown]
 # ### <font color=blue> **Question 6.1.** </font>
 # The cell builds the 9 × 9 Hessian of the GP surface by central finite differences (step 0.002 Å) and mass-weights it, as in
-# Lab 4. Complete the line that converts the **last four** eigenvalues `lam[5:]` to wavenumbers `wn_gp` (cm⁻¹), as you did in Lab 4.
+# Part 4. Complete the line that converts the **last four** eigenvalues `lam[5:]` to wavenumbers `wn_gp` (cm⁻¹), as you did in Part 4.
 #
 # <details><summary>💡 <b>Hint</b></summary>
 #
@@ -412,7 +412,7 @@ lab.check('6.1')
 # %% [markdown] instructor
 # Reference run: GP − DFT = +0.1 (bend), −0.5 (ν₁) and +4.9 cm⁻¹ (ν₃). The ν₃ difference is not a fitting error: the GP was fitted to
 # DFT *energies*, so its curvature matches the finite-difference DFT Hessian, which includes the motion of the integration grid. The
-# analytic Hessian of Lab 4 leaves that term out and is 0.45 % softer along the carbon z coordinate (Question 2.2 of Lab 4), which is
+# analytic Hessian of Part 4 leaves that term out and is 0.45 % softer along the carbon z coordinate (Question 2.2 of Part 4), which is
 # +5 cm⁻¹ at 2470 cm⁻¹. A good question for strong students: which of the two "DFT frequencies" is the right one?
 
 # %% [markdown]
@@ -487,11 +487,11 @@ lab.check('7.1')
 lab.check('7.2d')
 
 # %% [markdown]
-# ## 8. Save the Surface for Lab 6
+# ## 8. Save the Surface for Part 6
 # **Just run the cell below.**
 
 # %%
-# Just run this cell: save the GP surface and dipole model for Lab 6
+# Just run this cell: save the GP surface and dipole model for Part 6
 with open(lk.results_path("co2_ml_model.pkl"), "wb") as f:
     pickle.dump({"gp": gp, "f_mean": f_mean, "f_scale": f_scale, "c_dip": c_dip, "r_e": r_e,
                  "X0": X0, "symbols": symbols, "masses": masses, "wn_dft": wn_dft}, f)
@@ -527,7 +527,7 @@ with open("questionsComp05.json", "r") as f:
 # ### <font color=blue> **Question 9. Conclusions.** </font>
 # <div style="border:2px solid #1f4e79; border-radius:8px; padding:10px 14px; background:#f3f7fb; color:#1a1a1a;">
 #
-# Write the **Conclusions** of this lab in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
+# Write the **Conclusions** of this part in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
 # from the summary table. Address:
 #
 # 1. How accurate the surface is, judged on held-out data and on the harmonic frequencies.
@@ -549,14 +549,14 @@ with open("questionsComp05.json", "r") as f:
 
 # %% [markdown]
 # ### <font color=blue> **Question 10.** </font>
-# At the end of each lab, please include a reflection.
-# * How did this lab go? Was it clear what each calculation was doing?
+# At the end of each part, please include a reflection.
+# * How did this part go? Was it clear what each calculation was doing?
 # * Which part of the Python was new to you, and which part was most useful?
 # * Did you use the hints? Which questions needed them?
 # * Were there questions you found especially challenging that you would like your instructor to review in class?
 # * How long did the lab take you to complete?
 #
-# **Use the markdown cell below this one and write your reflection on this lab.**
+# **Use the markdown cell below this one and write your reflection on this part.**
 #
 # ---
 
@@ -595,9 +595,9 @@ lab.check('10d')
 #    *not checked*: go back, fix it, and run its check again.
 # 3. 📨 **Click Submit Lab.** This records your score, your abstract, your conclusions and your discussion answers under your
 #    JupyterHub username. You can submit again after making changes; the latest submission counts.
-# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this lab's Canvas assignment.
+# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this part's Canvas assignment.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp05')

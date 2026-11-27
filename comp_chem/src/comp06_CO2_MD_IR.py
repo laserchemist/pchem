@@ -1,20 +1,20 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 6: Molecular Dynamics on the Learned Surface, and the IR Spectrum of CO₂
+# # Computational Lab, Part 6: Molecular Dynamics on the Learned Surface, and the IR Spectrum of CO₂
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
 # Now the nuclei move. **Classical molecular dynamics** solves Newton's equations
 #
 # $$m_i\,\ddot{\mathbf x}_i = \mathbf F_i = -\nabla_i E(\mathbf x)$$
 #
-# step by step, using the machine-learned surface from Lab 5 for $E$. Nothing in MD is harmonic: the molecule stretches, bends,
+# step by step, using the machine-learned surface from Part 5 for $E$. Nothing in MD is harmonic: the molecule stretches, bends,
 # rotates, and trades energy between modes exactly as the surface dictates. You will:
 #
 # 1. compute **forces** from the surface;
 # 2. write the **velocity Verlet** integrator and test it by **energy conservation**;
 # 3. choose a **time step**;
 # 4. run a trajectory and **watch it in 3-D**;
-# 5. compute the **IR spectrum** from the dipole moment along the trajectory, and compare it with the harmonic sticks of Lab 4;
+# 5. compute the **IR spectrum** from the dipole moment along the trajectory, and compare it with the harmonic sticks of Part 4;
 # 6. average over many trajectories to see the **rotational P and R branches**, and heat the molecule to 1500 K.
 #
 # ### Why the dipole gives the spectrum
@@ -23,7 +23,7 @@
 # this is $|\hat{\boldsymbol\mu}(\omega)|^2$, the squared Fourier transform of $\boldsymbol\mu(t)$ itself
 # ([McQuarrie, *Statistical Mechanics*, Ch. 21](https://uscibooks.aip.org/books/statistical-mechanics/)).
 #
-# This lab uses the surface and dipole model you saved in Lab 5 (or a reference copy). The longer runs take 1–3 minutes each.
+# This part uses the surface and dipole model you saved in Part 5 (or a reference copy). The longer runs take 1–3 minutes each.
 #
 # <br>**<center>Learning Goals**
 #
@@ -61,7 +61,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -84,12 +84,12 @@ ver = '2026Comp06V1'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -98,22 +98,22 @@ ensure_packages()
 
 # %% [markdown]
 # ### 🧰 Standard imports
-# `numpy`, `matplotlib` and `labkit` (constants, the 3-D viewer and animations). No quantum chemistry in this lab: every energy
-# comes from the learned surface. The last lines load this lab's **answer checks**.
+# `numpy`, `matplotlib` and `labkit` (constants, the 3-D viewer and animations). No quantum chemistry in this part: every energy
+# comes from the learned surface. The last lines load this part's **answer checks**.
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import time, pickle
 import numpy as np
 %matplotlib inline
 import matplotlib.pyplot as plt
-for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
 import labkit as lk
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp06.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp06.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp06', 'answers_comp06.json')
 
@@ -125,13 +125,13 @@ lab = Checker('comp06', 'answers_comp06.json')
 name = 'Instructor'  # SOLUTION
 
 # %% [markdown]
-# **Just run the cell below.** It loads your surface from Lab 5 (or refits the reference surface from the provided data, about
+# **Just run the cell below.** It loads your surface from Part 5 (or refits the reference surface from the provided data, about
 # 2 s) and defines `energy(X)` (eV) and `dipole(X)` (D) for one geometry `(3, 3)` or many `(n, 3, 3)`.
 
 # %%
 # Just run this cell: the learned energy surface and dipole model
 def features(X):
-    """(r1, r2, cos θ) for CO2 geometries X (..., 3, 3), atom order O, C, O (as in Lab 5)."""
+    """(r1, r2, cos θ) for CO2 geometries X (..., 3, 3), atom order O, C, O (as in Part 5)."""
     b1 = X[..., 0, :] - X[..., 1, :]
     b2 = X[..., 2, :] - X[..., 1, :]
     r1 = np.linalg.norm(b1, axis=-1); r2 = np.linalg.norm(b2, axis=-1)
@@ -140,7 +140,7 @@ def features(X):
 _mine = os.path.join(os.path.dirname(lk.data_path("x")), "..", "results", "co2_ml_model.pkl")
 if os.path.exists(_mine):
     model = pickle.load(open(_mine, "rb"))
-    print("loaded your surface from Lab 5")
+    print("loaded your surface from Part 5")
 else:   # fallback: refit the reference surface from the provided data
     from sklearn.gaussian_process import GaussianProcessRegressor
     from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
@@ -152,7 +152,7 @@ else:   # fallback: refit the reference surface from the provided data
     h = np.load(lk.data_path("co2_harmonic.npz"))
     model = {"gp": gp, "f_mean": mn, "f_scale": sc, "c_dip": np.array([-0.2714, -0.1549, 0.6024, 0.0340]),
              "r_e": h["X0"][2, 2], "X0": h["X0"], "symbols": ["O", "C", "O"], "masses": h["masses"], "wn_dft": h["wn"]}
-    print("Lab 5 surface not found in results/: refitted the reference surface")
+    print("Part 5 surface not found in results/: refitted the reference surface")
 
 gp, f_mean, f_scale, c_dip, r_e = model["gp"], model["f_mean"], model["f_scale"], model["c_dip"], model["r_e"]
 X0, symbols, wn_harm = model["X0"], model["symbols"], model["wn_dft"]
@@ -432,7 +432,7 @@ nu, I = ir_spectrum(mu, 0.5)
 sel = nu < 3000
 plt.figure(figsize=(8, 3.5))
 plt.plot(nu[sel], I[sel] / I[sel].max(), label="MD, 300 K, one 10 ps trajectory")
-plt.vlines(wn_harm, 0, 1, color="r", ls=":", label="harmonic (Lab 4)")
+plt.vlines(wn_harm, 0, 1, color="r", ls=":", label="harmonic (Part 4)")
 plt.xlabel("wavenumber / cm⁻¹"); plt.ylabel("absorbance (normalised)"); plt.legend(); plt.show()
 
 # %%
@@ -463,7 +463,7 @@ lab.check('5.2')
 # ### <font color=blue> **Question 5.3 Discussion.** </font>
 # <font color=green>
 #
-# Which normal modes appear in the MD spectrum and which does not? Is this the same conclusion as the harmonic analysis of Lab 4,
+# Which normal modes appear in the MD spectrum and which does not? Is this the same conclusion as the harmonic analysis of Part 4,
 # even though nothing in MD is harmonic? Why do the MD peaks sit slightly away from the harmonic sticks?
 # </font>
 #
@@ -552,13 +552,13 @@ lk.animate_trajectory(symbols, hot, stride=2, interval=30)
 # <font color=green>
 #
 # How do the bands change at 1500 K: position, width, and shape of the P and R branches? Explain each change in terms of the surface
-# (anharmonicity, mode coupling) and of rotation. Is the learned surface still trustworthy at 1500 K? (Recall the sampling energy of Lab 5.)
+# (anharmonicity, mode coupling) and of rotation. Is the learned surface still trustworthy at 1500 K? (Recall the sampling energy of Part 5.)
 # </font>
 #
 # ---
 
 # %% [markdown] answer
-# At 1500 K both bands broaden and shift to lower wavenumber (ν₃ spreads over roughly 2320–2450 cm⁻¹): with larger amplitudes the molecule samples the softer, anharmonic parts of the surface, and the excited bend couples to the stretches. The P and R branches move apart and broaden, because the rotational distribution extends to higher J (Δν̃_PR ∝ √T). At 1500 K each mode holds about kT = 0.13 eV on average, but the tails of the distribution approach the 0.6 eV sampled in Lab 5, so the surface is near the edge of its training data; I would check by computing DFT energies for some hot-trajectory frames.
+# At 1500 K both bands broaden and shift to lower wavenumber (ν₃ spreads over roughly 2320–2450 cm⁻¹): with larger amplitudes the molecule samples the softer, anharmonic parts of the surface, and the excited bend couples to the stretches. The P and R branches move apart and broaden, because the rotational distribution extends to higher J (Δν̃_PR ∝ √T). At 1500 K each mode holds about kT = 0.13 eV on average, but the tails of the distribution approach the 0.6 eV sampled in Part 5, so the surface is near the edge of its training data; I would check by computing DFT energies for some hot-trajectory frames.
 
 # %% [markdown]
 # ---
@@ -595,7 +595,7 @@ summary = Table().with_columns(
                  'expected P–R separation, 300 K (cm⁻¹)'],
     'Value', [round(spread[3], 3), round(spread[2], 3), round(slope, 2), round(peaks["bend"]), round(peaks["asymmetric stretch"]),
               f"{rel['symmetric stretch']:.0e}", round(dPR_expected, 1)],
-    'Harmonic (Lab 4) / experiment', ['', '', '2 (Verlet)', f"{wn_harm[0]:.0f} / 667", f"{wn_harm[3]:.0f} / 2349", '0 (symmetry)', ''])
+    'Harmonic (Part 4) / experiment', ['', '', '2 (Verlet)', f"{wn_harm[0]:.0f} / 667", f"{wn_harm[3]:.0f} / 2349", '0 (symmetry)', ''])
 summary.show()
 
 # %% [markdown]
@@ -614,19 +614,19 @@ with open("questionsComp06.json", "r") as f:
 # ### <font color=blue> **Question 9. Conclusions.** </font>
 # <div style="border:2px solid #1f4e79; border-radius:8px; padding:10px 14px; background:#f3f7fb; color:#1a1a1a;">
 #
-# Write the **Conclusions** of this lab in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
+# Write the **Conclusions** of this part in the cell below (one or two paragraphs, about 150–300 words), using **your own numbers**
 # from the summary table. Address:
 #
 # 1. How you know the dynamics are numerically sound.
-# 2. What the MD spectrum shares with the harmonic spectrum of Lab 4, and what it adds (band shapes, shifts, temperature).
+# 2. What the MD spectrum shares with the harmonic spectrum of Part 4, and what it adds (band shapes, shifts, temperature).
 # 3. What classical MD cannot capture, and how that limits the comparison with experiment.
-# 4. How this whole workflow (Labs 4–6) explains why CO₂ is a greenhouse gas.
+# 4. How this whole workflow (Parts 4–6) explains why CO₂ is a greenhouse gas.
 # </div>
 #
 # ---
 
 # %% [markdown] answer
-# The dynamics are sound: the forces vanish at the minimum and sum to zero at any geometry, and with Δt = 0.5 fs the total energy fluctuates by well under 1 meV, with the error growing as Δt² (slope ≈ 2), as expected for velocity Verlet. The MD spectrum keeps the harmonic selection rule exactly, bend and asymmetric stretch bright and symmetric stretch dark, because that rule comes from symmetry, not from the harmonic approximation; and its bands (651 and 2481 cm⁻¹) lie within a few cm⁻¹ of the harmonic values. What MD adds is the shape of the bands: the P and R branches from thermal rotation (about 20 cm⁻¹ apart against the 26 cm⁻¹ classical estimate), and the broadening and red shift at 1500 K from anharmonicity and mode coupling. Classical MD has no zero-point energy and no quantised rotational levels, so it reproduces band envelopes rather than individual lines, and its band positions correspond to harmonic frequencies rather than to the observed fundamentals; its accuracy is also capped by B3LYP/def2-SVP (ν₃ about 5 % high). Together, Labs 4–6 show that CO₂ absorbs infrared light because its bend and asymmetric stretch break its inversion symmetry, and that the bend absorbs in a thermally broadened band centred near 667 cm⁻¹, right under the Earth's thermal emission.
+# The dynamics are sound: the forces vanish at the minimum and sum to zero at any geometry, and with Δt = 0.5 fs the total energy fluctuates by well under 1 meV, with the error growing as Δt² (slope ≈ 2), as expected for velocity Verlet. The MD spectrum keeps the harmonic selection rule exactly, bend and asymmetric stretch bright and symmetric stretch dark, because that rule comes from symmetry, not from the harmonic approximation; and its bands (651 and 2481 cm⁻¹) lie within a few cm⁻¹ of the harmonic values. What MD adds is the shape of the bands: the P and R branches from thermal rotation (about 20 cm⁻¹ apart against the 26 cm⁻¹ classical estimate), and the broadening and red shift at 1500 K from anharmonicity and mode coupling. Classical MD has no zero-point energy and no quantised rotational levels, so it reproduces band envelopes rather than individual lines, and its band positions correspond to harmonic frequencies rather than to the observed fundamentals; its accuracy is also capped by B3LYP/def2-SVP (ν₃ about 5 % high). Together, Parts 4–6 show that CO₂ absorbs infrared light because its bend and asymmetric stretch break its inversion symmetry, and that the bend absorbs in a thermally broadened band centred near 667 cm⁻¹, right under the Earth's thermal emission.
 
 # %% [markdown]
 # ---
@@ -636,14 +636,14 @@ with open("questionsComp06.json", "r") as f:
 
 # %% [markdown]
 # ### <font color=blue> **Question 10.** </font>
-# At the end of each lab, please include a reflection.
-# * How did this lab go? Was it clear what each calculation was doing?
+# At the end of each part, please include a reflection.
+# * How did this part go? Was it clear what each calculation was doing?
 # * Which part of the Python was new to you, and which part was most useful?
 # * Did you use the hints? Which questions needed them?
 # * Were there questions you found especially challenging that you would like your instructor to review in class?
 # * How long did the lab take you to complete?
 #
-# **Use the markdown cell below this one and write your reflection on this lab.**
+# **Use the markdown cell below this one and write your reflection on this part.**
 #
 # ---
 
@@ -682,9 +682,9 @@ lab.check('10d')
 #    *not checked*: go back, fix it, and run its check again.
 # 3. 📨 **Click Submit Lab.** This records your score, your abstract, your conclusions and your discussion answers under your
 #    JupyterHub username. You can submit again after making changes; the latest submission counts.
-# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this lab's Canvas assignment.
+# 4. 📤 **Make a PDF and upload it to Canvas.** Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF, then upload it to this part's Canvas assignment.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp06')

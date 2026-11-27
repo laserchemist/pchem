@@ -1,9 +1,9 @@
 # LAB
 # %% [markdown]
-# # Computational Lab 7 — Project: From Electrons to an Infrared Spectrum
+# # Computational Lab, Part 7 — Project: From Electrons to an Infrared Spectrum
 # *CHEM 3376 — Physical Chemistry Laboratory: Data Analysis & Computation*
 #
-# **Project.** Choose one triatomic molecule and carry out the full workflow you used for CO₂ in Labs 4–6:
+# **Project.** Choose one triatomic molecule and carry out the full workflow you used for CO₂ in Parts 4–6:
 #
 # 1. the equilibrium geometry (B3LYP/def2-SVP);
 # 2. harmonic normal modes and IR intensities;
@@ -61,7 +61,7 @@
 #
 # 👁️ **Accessible view (optional):** set `ACCESSIBLE_VIEW = True` in the cell below for larger, more readable text and colorblind-safe plots. You can switch back any time by setting it to `False` and re-running the cell (then *Kernel → Restart* to clear the text styling).
 #
-# 👉 **Run the cell below first** (Shift+Enter) before anything else in this lab.
+# 👉 **Run the cell below first** (Shift+Enter) before anything else in this part.
 
 # %%
 # 🔧 Run this cell first! (Shift+Enter)
@@ -84,12 +84,12 @@ ver = '2026Comp07V1'
 
 # %% [markdown]
 # ### 📦 Software check
-# **Just run the cell below.** It checks that PySCF and the other packages this lab needs are installed, and installs any that
+# **Just run the cell below.** It checks that PySCF and the other packages this part needs are installed, and installs any that
 # are missing. The first time takes 1–2 minutes; after that it takes a second, because the packages are kept in your home folder.
 
 # %%
 # Just run this cell: check (and if needed install) PySCF and the other packages
-for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # comp_chem/ (labkit, hub_setup) is the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
@@ -100,7 +100,7 @@ ensure_packages()
 # ### 🧰 Standard imports
 
 # %%
-# Standard imports for this lab
+# Standard imports for this part
 import time
 import numpy as np
 %matplotlib inline
@@ -109,13 +109,13 @@ from scipy.optimize import minimize
 from pyscf import gto, dft
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
-for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this lab
+for _up in ("..", os.path.join("..", "..")):          # labkit is in comp_chem/, the folder above this part
     if os.path.isdir(os.path.join(_up, "labkit")):
         sys.path.insert(0, os.path.abspath(_up))
         break
 import labkit as lk
 
-# Answer checks for this lab: the checker (pchem_check.py) and the answer key (answers_comp07.json) are in this folder
+# Answer checks for this part: the checker (pchem_check.py) and the answer key (answers_comp07.json) are in this folder
 from pchem_check import Checker
 lab = Checker('comp07', 'answers_comp07.json')
 
@@ -161,7 +161,7 @@ lab.check('0.1')
 
 # %% [markdown]
 # ## 1. Geometry
-# **Changes from Lab 4:** the bonds need not be equal and the molecule may be bent, so a one-variable scan is not enough. Instead,
+# **Changes from Part 4:** the bonds need not be equal and the molecule may be bent, so a one-variable scan is not enough. Instead,
 # minimise over all 9 Cartesian coordinates with `scipy.optimize.minimize(..., jac=True, method="BFGS")`, which needs the energy
 # **and its gradient**. PySCF computes the gradient analytically: `mf.nuc_grad_method().kernel()`, in hartree/bohr, shape (3, 3).
 
@@ -208,12 +208,12 @@ lab.check('1.1')
 
 # %% [markdown]
 # ## 2. Harmonic Analysis and IR Intensities
-# **Changes from Lab 4:** a bent molecule has 3N − 6 = 3 vibrations (6 near-zero eigenvalues), a linear one 3N − 5 = 4. The cell
+# **Changes from Part 4:** a bent molecule has 3N − 6 = 3 vibrations (6 near-zero eigenvalues), a linear one 3N − 5 = 4. The cell
 # selects the vibrations as the eigenvalues above 100 cm⁻¹.
 
 # %% [markdown]
 # ### <font color=blue> **Question 2.1.** </font>
-# Complete the two lines from Lab 4: the Hessian `H` in eV/Å² (9 × 9, rows ordered by atom then direction), and the intensity of
+# Complete the two lines from Part 4: the Hessian `H` in eV/Å² (9 × 9, rows ordered by atom then direction), and the intensity of
 # mode `k` inside the loop (central difference of the dipole along the mode, step 0.01). The cell takes 10–60 s.
 #
 # <details><summary>💡 <b>Hint</b></summary>
@@ -260,12 +260,12 @@ for k in range(n_modes):
 
 # %% [markdown]
 # ## 3. Training and Test Data
-# **Changes from Lab 5:** `n_modes` modes instead of 4, and you compute your own training **and** test sets (there is no precomputed
+# **Changes from Part 5:** `n_modes` modes instead of 4, and you compute your own training **and** test sets (there is no precomputed
 # data for these molecules). Budget: about 0.3–1 s per point; 200 training and 50 test points take 1–5 minutes.
 
 # %% [markdown]
 # ### <font color=blue> **Question 3.1.** </font>
-# Complete `sample_geometry`: the same two lines as Lab 5, with `n_modes` in place of 4. The check confirms that each geometry holds
+# Complete `sample_geometry`: the same two lines as Part 5, with `n_modes` in place of 4. The check confirms that each geometry holds
 # exactly the harmonic energy it was given.
 #
 # <details><summary>💡 <b>Hint</b></summary>
@@ -311,7 +311,7 @@ X_te, E_te, mu_te = X_all[N_TRAIN:], E_all[N_TRAIN:], mu_all[N_TRAIN:]
 
 # %% [markdown]
 # ## 4. The Machine-Learned Surface and Dipole
-# **Changes from Lab 5:**
+# **Changes from Part 5:**
 # - The features are the same, $(r_1, r_2, \cos\theta)$, with the central atom as atom 1.
 # - Add the swapped copies **only if the two outer atoms are identical** (`symmetric`).
 # - Dipole model: if the outer atoms differ, they need their own charge coefficients (8 instead of 4), with
@@ -379,7 +379,7 @@ print(f"dipole test RMS = {rms_mu:.4f} D;  RMS dipole {np.sqrt(np.mean(np.sum(mu
 lab.check('4.1')
 
 # %% [markdown]
-# **Just run the cell below.** The harmonic frequencies of the GP surface (the physical check of Lab 5) and the parity plot, a
+# **Just run the cell below.** The harmonic frequencies of the GP surface (the physical check of Part 5) and the parity plot, a
 # candidate for Figure 2.
 
 # %%
@@ -401,12 +401,12 @@ plt.xlabel("DFT / eV"); plt.ylabel("ML / eV"); plt.title(f"{SYSTEM}: held-out te
 
 # %% [markdown]
 # ## 5. Molecular Dynamics
-# **Changes from Lab 6:** use `cfg["dt"]` (0.25 fs for molecules with H), `n_modes` modes in the thermal start, and the new `energy`
+# **Changes from Part 6:** use `cfg["dt"]` (0.25 fs for molecules with H), `n_modes` modes in the thermal start, and the new `energy`
 # and `dipole` functions.
 
 # %% [markdown]
 # ### <font color=blue> **Question 5.1.** </font>
-# Complete `forces` and the three update lines of `run_md`, copied from Lab 6 (`masses_c` here is the masses as a column). The cell
+# Complete `forces` and the three update lines of `run_md`, copied from Part 6 (`masses_c` here is the masses as a column). The cell
 # runs 2 ps at 300 K (10 s to 2 minutes) and shows the movie. The check tests energy conservation.
 #
 # <details><summary>💡 <b>Hint</b></summary>
@@ -620,7 +620,7 @@ with open("questionsComp07.json", "r") as f:
 # ---
 
 # %% [markdown] answer
-# (Instructor version: students write their reflection here.) The project tied the six labs together.
+# (Instructor version: students write their reflection here.) The project tied the six parts together.
 
 # %% [markdown]
 # ---
@@ -666,6 +666,6 @@ lab.check('9d')
 # 4. 📤 **Make a PDF and upload it to Canvas,** together with your figure PNG files. Export an HTML copy ([instructions](https://laserchemist.github.io/data/submission-instructions/export-html)), open it in your browser, and use **Print → Save as PDF**. Check that your plots, tables and written answers all appear in the PDF.
 
 # %%
-# Your score for this lab, and the Submit button
+# Your score for this part, and the Submit button
 lab.score()
 lab.submit(name, lab_id='Comp07')

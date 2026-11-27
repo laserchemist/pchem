@@ -12,7 +12,7 @@
  {"question": "How is the IR spectrum obtained from a molecular dynamics trajectory?", "type": "multiple_choice", "answers": [
    {"answer": "From the Fourier transform of the dipole moment μ(t) along the trajectory (|μ̂(ω)|², times ω² for the absorption line shape)", "correct": true, "feedback": "Right: a molecule absorbs at the frequencies at which its dipole oscillates."},
    {"answer": "From the Fourier transform of the energy", "correct": false, "feedback": "The total energy is constant; the dipole carries the coupling to light."},
-   {"answer": "By diagonalising the Hessian at each step", "correct": false, "feedback": "That is the harmonic method of Lab 4."},
+   {"answer": "By diagonalising the Hessian at each step", "correct": false, "feedback": "That is the harmonic method of Part 4."},
    {"answer": "From the bond lengths only", "correct": false, "feedback": "Bond motion without a changing dipole (the symmetric stretch) gives no absorption."}]},
  {"question": "The symmetric stretch is missing from the MD spectrum, even though MD is not harmonic. Why?", "type": "multiple_choice", "answers": [
    {"answer": "The selection rule comes from symmetry: the symmetric stretch keeps the inversion centre at any amplitude, so the dipole never changes", "correct": true, "feedback": "Right."},
@@ -25,7 +25,7 @@
    {"answer": "Fermi resonance", "correct": false, "feedback": "Fermi resonance couples ν₁ and 2ν₂ near 1300 cm⁻¹."},
    {"answer": "Numerical noise", "correct": false, "feedback": "The two-branch contour is the classical picture of a real gas-phase band."}]},
  {"question": "What is the main thing classical MD cannot describe, compared with a quantum calculation?", "type": "multiple_choice", "answers": [
-   {"answer": "Zero-point energy and quantised levels: at low temperature classical MD gives near-harmonic frequencies, not the quantum fundamentals", "correct": true, "feedback": "Right: compare with Lab 3, where the quantum levels on a grid include the zero-point energy."},
+   {"answer": "Zero-point energy and quantised levels: at low temperature classical MD gives near-harmonic frequencies, not the quantum fundamentals", "correct": true, "feedback": "Right: compare with Part 3, where the quantum levels on a grid include the zero-point energy."},
    {"answer": "Anharmonicity", "correct": false, "feedback": "MD includes the full anharmonic surface."},
    {"answer": "Rotation", "correct": false, "feedback": "MD includes rotation (classically)."},
    {"answer": "Mode coupling", "correct": false, "feedback": "MD includes all couplings present in the surface."}]}
