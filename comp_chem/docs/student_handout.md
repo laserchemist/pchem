@@ -90,12 +90,32 @@ A good abstract can be read without the figures, and a good figure can be read w
 
 ## Grading (suggested; your instructor may change it)
 
-| part | weight |
-|---|---|
-| Parts 1–6: answer checks, discussion answers, abstracts and conclusions | 40 % |
-| Project (Part 7): correct workflow, test-set error reported, sensible time step | 25 % |
-| Abstract | 20 % |
-| Figures and captions | 15 % |
+The seven parts make up **one lab grade**, divided like this:
+
+| component | what is graded | weight |
+|---|---|---|
+| Parts 1–6 | answer checks, discussion answers, each part's abstract and conclusions | 40 % |
+| Project (Part 7) | correct workflow, test-set error reported, sensible time step | 25 % |
+| Project abstract | the abstract in Part 7 (rubric below) | 20 % |
+| Figures and captions | the one or two project figures (rubric below) | 15 % |
+
+**How each part is recorded.** `lab.score()` at the end of every part shows which checks you passed. The **Submit** button
+sends that score and your written answers; then upload the PDF to Canvas. You can retry checks and resubmit as often as
+you like; the latest submission counts. Written answers are checked only for being there; your instructor grades what they
+say.
+
+**Project abstract (20 points),** 4 points for each row:
+
+| | full credit (4) | partial (2) | none (0) |
+|---|---|---|---|
+| Question and motivation | clear in one sentence | implied | missing |
+| Methods | method, basis, ML model with its test error, MD conditions | partly | missing |
+| Quantitative results | frequencies and intensities with units, compared with experiment | qualitative only | missing |
+| Physical explanation | IR activity from symmetry and dμ/dQ; harmonic vs MD vs experiment explained | partial | missing |
+| Writing | 150–250 words, self-contained, correct units | minor issues | over length or unreadable |
+
+**Figures (15 points):** correct content (5), axis labels with units and legible text (4), a caption that can be read on its
+own (4), one clear message per figure (2).
 
 ## Reading
 

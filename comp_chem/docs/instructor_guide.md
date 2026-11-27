@@ -871,7 +871,8 @@ Factor diagnoses for every numeric test: ×27.2114, ×0.529177, and a sign flip.
 
 ## 7. Assessment
 
-Suggested weights (also in the student handout): Parts 1–6 40 %, the project (Part 7) 25 %, the project abstract 20 %, figures 15 %.
+Suggested weights (the student handout shows students the same weights and both rubrics below; change them there too if
+you change them here): Parts 1–6 40 %, the project (Part 7) 25 %, the project abstract 20 %, figures 15 %.
 `lab.score()` and the submission give each part's check score; the written answers arrive with the submission and in the PDF.
 
 **Abstracts and conclusions (each part).** Look for the purpose, the methods named, the student's own numbers with the
