@@ -175,11 +175,62 @@ positions sit close to the harmonic values rather than at the quantum fundamenta
 - "The ML model is a black box that knows chemistry." It knows only its training data, as Part 5 Section 5 shows.
 - "MD is a quantum simulation." The nuclei move classically; only the surface they move on comes from quantum mechanics.
 
+### 2.9 Coding with PySCF: the calls the parts use
+Slides 18–20 of the introductory slide show (§3) teach this to students; this is the same material as an instructor's
+quick reference. Every call below was run on PySCF 2.14. PySCF is free, open-source quantum chemistry in Python
+(Sun et al. 2018, 2020; §10), so a calculation is ordinary Python, and the parts wrap these calls in short functions such as
+`co_energy(r, method, basis)` (Part 2) or `co2_mf(X)` (Part 4).
+
+**Three steps to an energy** (slide 18):
+
+```python
+from pyscf import gto, scf
+mol = gto.M(atom="C 0 0 0; O 0 0 1.128",           # "Element x y z; ..." in Å (unit="Angstrom" is the default)
+            basis="cc-pvdz", charge=0, spin=0, verbose=0)
+mf = scf.RHF(mol).run()
+print(mf.e_tot * 27.2114, "eV")                      # e_tot is always in hartree
+```
+
+`spin` in PySCF is the number of unpaired electrons, N_α − N_β = 2S, **not** the multiplicity: the H atom is `spin=1`,
+triplet O₂ is `spin=2`, closed-shell molecules are `spin=0`. An odd electron count with `spin=0` stops with `RuntimeError: Electron number 1 and spin 0 are not
+consistent` (PySCF adds the reminder that `mol.spin = 2S`), the most common first error in Part 1.
+
+**One line per method** (slide 19). Each correlated method takes the converged Hartree–Fock object `mf` as its input:
+
+| method | code | returns | used in |
+|---|---|---|---|
+| Hartree–Fock, closed shell | `mf = scf.RHF(mol).run()` | `mf.e_tot` | Parts 1–2 |
+| Hartree–Fock, open shell | `mf = scf.UHF(mol).run()` | `mf.e_tot` | Part 1 |
+| MP2 | `pt = mp.MP2(mf).run()` | `pt.e_tot`, `pt.e_corr` | Part 2 |
+| CCSD and CCSD(T) | `c = cc.CCSD(mf).run()` | `c.e_tot`; CCSD(T) = `c.e_tot + c.ccsd_t()` | Part 2 |
+| Full CI | `fci.FCI(mf).kernel()` | a tuple (energy, CI vector): take `[0]` | Part 1 (H₂) |
+| DFT (B3LYP), closed shell | `mf = dft.RKS(mol); mf.xc = "b3lyp"; mf.kernel()` | `mf.e_tot` | Parts 1, 4–7 |
+| DFT, open shell | `dft.UKS(mol)`, same pattern | `mf.e_tot` | Part 1 (O₂) |
+
+Pitfalls the checks catch: `ccsd_t()` returns only the triples *correction*, not a total energy; `fci.FCI(...).kernel()`
+returns two things; for O₂'s closed-shell singlet use `dft.RKS` (a `UKS` with `spin=0` breaks symmetry and gives a misleading
+0.45 eV gap, §6 Part 1). For scale: HF, MP2, CCSD and CCSD(T) for CO in cc-pVDZ together take about a second.
+
+**Beyond the energy** (slide 20). All in atomic units; the parts convert at once (1 hartree = 27.2114 eV,
+1 bohr = 0.529177 Å):
+
+| property | code | shape and units | used in |
+|---|---|---|---|
+| dipole moment | `mf.dip_moment(unit="Debye")` | 3 numbers (x, y, z), D | Parts 2, 4 |
+| dipole from a correlated density | `mf.dip_moment(dm=c.make_rdm1(ao_repr=True), unit="Debye")` | D (unrelaxed density) | Part 2 (CCSD) |
+| energy gradient (−force) | `mf.nuc_grad_method().kernel()` | (N, 3), hartree/bohr | Part 7 |
+| Hessian | `mf.Hessian().kernel()` | (N, N, 3, 3), hartree/bohr² | Part 4 |
+
+The Hessian's (N, N, 3, 3) layout is why Part 4 transposes it to (N, 3, N, 3) before reshaping to 3N × 3N; a student who
+reshapes directly gets the right units but rows and columns in the wrong order, and the Part 4 check says so. Two habits
+worth insisting on: `verbose=0` in `gto.M` (otherwise PySCF prints pages per calculation), and checking `mf.converged` when a
+geometry is far from equilibrium (sampled geometries in Parts 5 and 7).
+
 ## 3. Schedule
 
 | | content | time | compute (2 cores) | notes |
 |---|---|---|---|---|
-| **Session 1** | Introduction (15 min): PES, DFT vs wavefunction methods, Jupyter basics | | | running the first H-atom example together helps |
+| **Session 1** | Introduction (20–25 min): the slide show `comp_chem/slides/intro.html` (see below) | | | have students run the Software check while you present; running the first H-atom example together helps |
 | | Part 1 `comp01_H2_O2`: H atom → Gaussians → variational principle → H₂⁺ → H₂ → O₂ | 100 min | 1 min | |
 | | Part 2 `comp02_CO_ab_initio`: CO ab initio and basis sets | 45 min | 2 min | saves the CO curve for Part 3 |
 | | Part 3 `comp03_CO_vibrations`: vibrational levels | 40 min | seconds | the most mathematical part; can be finished at home |
@@ -193,6 +244,15 @@ positions sit close to the harmonic values rather than at the quantum fundamenta
 Parts 2 → 3 and 4 → 5 → 6 pass results through `comp_chem/results/`, but each part loads the reference copy from `data/` if the
 student's file is missing (it prints which it used), so nobody is blocked. Part 6 refits the reference surface (2 s) if Part 5's
 is missing.
+
+**The introductory slide show.** `comp_chem/slides/intro.html` (22 slides, about 25 minutes; the "Start here" button on
+`compute.html`) opens Session 1. It assumes no CHEM 3302: the question (why CO₂ and not N₂ or O₂), a one-line greenhouse
+energy-balance model (Stefan–Boltzmann, albedo, forcing), the chain of ideas, the three quantum ideas students need, the
+Born–Oppenheimer curve, the variational principle and the ladder of methods, normal modes, an animation of light's electric
+field driving a molecular dipole, the selection rule and the greenhouse connection, ML and MD, then the seven parts and how
+they run. **Slides 18–20 are the PySCF coding slides** (§2.9): three steps to an energy, one line per method, and the
+property calls. Present them just before students open Part 1, or skip them if the class has coded with PySCF before. Every
+slide has speaker notes (press **N**); **F** is full screen, ← / → move, and `intro.html#18` opens a given slide.
 
 **Assign project molecules** so that the class covers several. Good pairings for discussion: N₂O vs CS₂ (both linear, with and
 without an inversion centre), H₂O vs SO₂ (both bent; light vs heavy atoms). HCN and H₂O need Δt = 0.25 fs (set automatically).
@@ -223,7 +283,8 @@ The course's `shared-public/` must also provide `init.py`/`init_access.py` (`dis
 macOS wheels and does not support native Windows, so students need the hub (or WSL).
 
 ### What students open
-`compute.html` in the repository root (linked from the course's `index.html`) has one nbgitpuller button per lab:
+`compute.html` in the repository root (linked from the course's `index.html`) has a "Start here" button for the slide show
+(§3) and one nbgitpuller button per part:
 `https://temple.2i2c.cloud/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2Flaserchemist%2Fpchem&urlpath=lab%2Ftree%2Fpchem%2Fcomp_chem%2F<lab>%2F<lab>.ipynb&branch=main`.
 The first click pulls the repository into `~/pchem`; later clicks update it without overwriting the student's work
 (nbgitpuller merges, keeping local changes).
@@ -924,6 +985,11 @@ instructor notebook; the first line `# LAB` makes the source a course-format lab
 The fallback data in `data/` came from reference runs: `co_ccsdt_curve.npz` (Part 2's last cell), `co2_harmonic.npz` (Part 4)
 and `co2_b3lyp_samples.npz` (320 sampled points, as in Part 5).
 
+**The slide show** is built from `slides/src/` (`deck.json` for the order, `deck.css` for the shared styles, one
+`slides/<id>.html` per slide with its speaker notes in an `<aside>`): edit those and run `python tools/build_slides.py`,
+which writes `slides/intro.html`. Never edit `intro.html` directly. If you change a PySCF call in a part, update slides 18–20
+(`pyscf1.html`–`pyscf3.html`) and §2.9 with it.
+
 After changing a computational step, re-run the lab and update the affected answer values in its key (each test's value can be
 printed from the executed notebook). A wrong answer that students make often deserves a `wrong` entry with its own feedback;
 test it by making the mistake yourself in the instructor notebook and running the check.
@@ -944,6 +1010,9 @@ For instructors who want more depth than §2, in rough order of usefulness for t
   and **V. L. Deringer et al., *Chem. Rev.* 121, 10073 (2021)**, on GP potentials in chemistry (Part 5).
 - **D. Frenkel and B. Smit, *Understanding Molecular Simulation*** (Academic Press), Chapter 4 (integrators, energy
   conservation); **D. A. McQuarrie, *Statistical Mechanics***, Chapter 21 (spectra from time-correlation functions) (Part 6).
-- **PySCF documentation**, https://pyscf.org, for everything the code calls.
+- **PySCF:** Q. Sun et al., "PySCF: the Python-based simulations of chemistry framework," *WIREs Comput. Mol. Sci.* **8**,
+  e1340 (2018); Q. Sun et al., "Recent developments in the PySCF program package," *J. Chem. Phys.* **153**, 024109 (2020).
+  Documentation with a worked example for nearly every method: https://pyscf.org; source: https://github.com/pyscf/pyscf.
+  Cite the two papers in any report that uses the calculations.
 
 The **📚 References** cell at the end of each part lists the sources cited in that part.
