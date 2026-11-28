@@ -15,11 +15,24 @@ You will write the important pieces of code yourself: the energy calculation, th
 surface, the integrator for Newton's equations, and the spectrum. Each piece is short (5–20 lines). The physics is the
 point; the code is how you make the physics do something.
 
+## Start here: the introductory slides
+
+Before Part 1, go through the slide show **From Electrons to Infrared Spectra**: the **Start here** button at the top of the
+Computational Chemistry page (`compute.html`), or <https://laserchemist.github.io/pchem/comp_chem/slides/intro.html>.
+Your instructor will usually present it at the start of Session 1; it takes about 25 minutes on your own. It explains the
+question and the simple greenhouse model behind it, the quantum ideas you need (no CHEM 3302 required), how light interacts
+with a molecule, and how the seven parts fit together.
+
+- **Slides 18–20 are your PySCF reference:** how to set up a molecule, the one line that requests each method (Hartree–Fock,
+  MP2, CCSD(T), full CI, DFT), and how to get a dipole moment, forces or a Hessian. Keep them open while you work;
+  `intro.html#18` jumps straight there.
+- Press **N** for the speaker notes, which explain each slide in more detail; **F** for full screen; ← / → to move.
+
 ## Schedule
 
 | when | parts | goals |
 |---|---|---|
-| **Session 1** (3 h) | 1. From the H atom to O₂ · 2. CO ab initio · 3. Vibrational levels | the variational principle; the chemical bond in H₂⁺ and H₂; electron correlation; spin states of O₂; basis sets; quantum vibrational levels and anharmonicity |
+| **Session 1** (3 h) | introductory slides · 1. From the H atom to O₂ · 2. CO ab initio · 3. Vibrational levels | the variational principle; the chemical bond in H₂⁺ and H₂; electron correlation; spin states of O₂; basis sets; quantum vibrational levels and anharmonicity |
 | **Session 2** (3 h) | 4. CO₂ normal modes and IR · 5. ML surface · 6. Molecular dynamics | normal modes; IR selection rules; machine-learned surfaces; classical MD; spectra from dynamics |
 | **Project** | 7. Your project | the full workflow for a new molecule; abstract and figures |
 
@@ -30,7 +43,8 @@ button on the course's **Computational Chemistry** page (`compute.html`).
 
 - Each part is one notebook in its own folder (`comp_chem/comp01_H2_O2/`, `comp_chem/comp02_CO_ab_initio/`, ...). Run the
   initialization cell first, then the cells **in order** (Shift + Enter). If something seems wrong, use *Kernel → Restart & Run All*.
-- Replace each `...` with your answer; most answers are one line. Stuck? Open the 💡 **Hint** under the question.
+- Replace each `...` with your answer; most answers are one line. Stuck? Open the 💡 **Hint** under the question. For the
+  PySCF calls themselves, see slides 18–20 of the introductory slides.
 - After each question, run its check cell, `lab.check('…')`. A ✅ means you got it; a ❌ tells you what to fix, often naming
   the exact slip (a missing unit conversion, a sign, an index instead of a value). Try again as often as you like: there is no
   penalty for retrying, and `lab.score()` at the end shows your record.
