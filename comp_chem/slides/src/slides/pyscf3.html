@@ -1,0 +1,16 @@
+<section id="pyscf3">
+<p class="eyebrow">CODING WITH PYSCF · 3 OF 3</p>
+<h2>Beyond the energy: what spectra need</h2>
+<div class="cards">
+<div class="card"><p class="lbl">DIPOLE MOMENT · PARTS 2, 4</p><p class="mono" style="font-size:24px; color:#7A1628">mf.dip_moment(unit="Debye")</p><p class="txt">3 numbers (x, y, z) in debye. Its change sets the IR intensity.</p></div>
+<div class="card"><p class="lbl">FORCES · PART 7</p><p class="mono" style="font-size:24px; color:#7A1628">mf.nuc_grad_method().kernel()</p><p class="txt">dE/dx for every atom: shape (N, 3), hartree/bohr. Used to optimize geometry.</p></div>
+<div class="card"><p class="lbl">HESSIAN · PART 4</p><p class="mono" style="font-size:24px; color:#7A1628">mf.Hessian().kernel()</p><p class="txt">second derivatives: shape (N, N, 3, 3), hartree/bohr². Gives the normal modes.</p></div>
+</div>
+<div class="callout"><p><b>Habits:</b> add verbose=0 to gto.M for quiet output; check mf.converged is True; convert units at once (1 hartree = 27.2114 eV, 1 bohr = 0.529177 Å).</p></div>
+<p class="ref">PySCF: Q. Sun et al., <i>WIREs Comput. Mol. Sci.</i> 8, e1340 (2018); Q. Sun et al., <i>J. Chem. Phys.</i> 153, 024109 (2020) · docs: pyscf.org · code: github.com/pyscf/pyscf</p>
+<div class="foot">
+<svg class="t" viewBox="0 0 120 120" aria-label="Temple University T"><rect x="0" y="0" width="120" height="120" fill="#A41E35"/><polygon fill="#FFFFFF" points="19.56 12.98 19.56 45.6 26.55 45.6 26.55 19.47 93.44 19.47 93.44 45.6 100.1 45.6 100.1 12.98 19.56 12.98"/><polygon fill="#FFFFFF" points="37.53 86.03 37.53 92.69 56 92.69 56 27.63 34.37 27.63 34.37 45.6 41.19 45.6 41.19 34.44 49.18 34.44 49.18 86.03 37.53 86.03"/><polygon fill="#FFFFFF" points="64.07 27.54 64.07 92.61 82.54 92.61 82.54 85.95 70.89 85.95 70.89 34.36 78.88 34.36 78.88 45.6 85.71 45.6 85.71 27.54 64.07 27.54"/><polygon fill="#FFFFFF" points="37.53 106.96 82.54 106.96 82.54 100.38 37.53 100.38 37.53 106.96"/></svg>
+<p class="name">Jonathan M. Smith</p>
+</div>
+<aside>A finished calculation knows more than its energy. The dipole moment comes from the electron density; in Part 2 students compare it across methods and take its derivative, and in Part 4 the dipole derivatives give the IR intensities. The gradient, the first derivative of the energy with respect to every nuclear coordinate, is minus the force; Part 7 uses it to optimize the geometry of the student’s own molecule. The Hessian, the matrix of second derivatives, is the starting point of the normal-mode analysis in Part 4. PySCF returns all of these in atomic units, so the parts convert to eV and Å immediately. PySCF was started by Qiming Sun and is developed by an open community; the 2018 WIREs paper describes the framework and the 2020 Journal of Chemical Physics paper its newer features. The documentation at pyscf.org has a worked example for nearly every method.</aside>
+</section>
