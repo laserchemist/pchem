@@ -139,4 +139,7 @@ own (4), one clear message per figure (2).
 - PySCF user guide: <https://pyscf.org/user.html>
 - C. E. Rasmussen and C. K. I. Williams, *Gaussian Processes for Machine Learning* (MIT Press, 2006), chapter 2, free online at
   <https://gaussianprocess.org/gpml/>.
+- J. M. Smith, *Teaching a neural network the O–O bond*, <https://laserchemist.github.io/MD_MLPES/Teach_O2_NN/site/>: an interactive companion to Part 5 that
+  fits the O₂ potential curve with a neural network (PyTorch) instead of a Gaussian process, and gets forces and the
+  vibrational frequency from it.
 - NASA Earth Observatory, "The Carbon Cycle" and "Climate and Earth's Energy Budget", for the greenhouse background.

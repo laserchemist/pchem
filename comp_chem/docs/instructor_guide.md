@@ -758,6 +758,11 @@ training uses the 320 provided points, so everyone has the same training set and
 - Dipole model c = (−0.2714, −0.1549, +0.6024, +0.0340); test RMS 0.0134 D (RMS dipole 0.47 D).
 - *Teaching points:* invariance and permutation symmetry in the features; cos θ rather than θ; test vs training error;
   extrapolation (the bond-stretch cut); charge flux explaining the strong ν₃.
+- *Going further:* [Teaching a neural network the O–O bond](https://laserchemist.github.io/MD_MLPES/Teach_O2_NN/site/) is an interactive companion that fits the
+  O₂ curve (a Morse stand-in, so the right answer is known) with a 1-16-16-1 neural network in PyTorch, gets forces by
+  autograd and ωₑ from the curvature, and shows why a smooth activation (GELU) is needed: ReLU's second derivative is zero
+  almost everywhere, so it gives no frequency. It pairs well with Part 5's discussion of model choice: a GP vs a neural
+  network for the same job. Linked from Part 5 on `compute.html` and from slide 13.
 - *Implementation note:* the WhiteKernel lower bound of 10⁻⁶ is deliberate. With a smaller bound the GP is ill-conditioned and
   its µeV round-off noise, amplified by finite-difference forces, shows up as energy drift in Part 6.
 
@@ -1007,7 +1012,8 @@ For instructors who want more depth than §2, in rough order of usefulness for t
 - **E. B. Wilson, J. C. Decius and P. C. Cross, *Molecular Vibrations*** (Dover). Normal modes, the mass-weighted
   Hessian and IR intensities (Part 4).
 - **C. E. Rasmussen and C. K. I. Williams, *Gaussian Processes for Machine Learning*** (MIT Press, free online), Chapter 2;
-  and **V. L. Deringer et al., *Chem. Rev.* 121, 10073 (2021)**, on GP potentials in chemistry (Part 5).
+  and **V. L. Deringer et al., *Chem. Rev.* 121, 10073 (2021)**, on GP potentials in chemistry (Part 5); for the neural-network
+  alternative, the interactive [Teaching a neural network the O–O bond](https://laserchemist.github.io/MD_MLPES/Teach_O2_NN/site/).
 - **D. Frenkel and B. Smit, *Understanding Molecular Simulation*** (Academic Press), Chapter 4 (integrators, energy
   conservation); **D. A. McQuarrie, *Statistical Mechanics***, Chapter 21 (spectra from time-correlation functions) (Part 6).
 - **PySCF:** Q. Sun et al., "PySCF: the Python-based simulations of chemistry framework," *WIREs Comput. Mol. Sci.* **8**,
