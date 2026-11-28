@@ -9,6 +9,13 @@ surface, which they use to explain why CO₂ absorbs infrared light. Everything 
 week with the project overlapping or following; the pacing is up to the instructor. Students
 open each part from its button on the course page `compute.html` (in the repository root), which uses nbgitpuller.
 
+**Introductory slides:** [`slides/intro.html`](https://laserchemist.github.io/pchem/comp_chem/slides/intro.html), the
+**Start here** button on `compute.html`. 22 slides (about 25 minutes) open Session 1 for students who may not have taken
+CHEM 3302: why CO₂ and not N₂ or O₂, a one-line greenhouse model (Stefan–Boltzmann, albedo), the quantum ideas needed,
+light driving a molecular dipole (animated), selection rules, ML and MD, and how the seven parts run. **Slides 18–20 are a
+PySCF coding reference** (molecule set-up, one line per method, dipole/gradient/Hessian calls). Every slide has speaker
+notes (press **N**).
+
 All seven parts are in the CHEM 3376 course format: the course initialization cell, 💡 hints, `x = ...` blanks, answer checks
 with feedback for typical wrong answers (`lab.check(...)`), discussion questions, a practice quiz, an **Abstract** (written
 last) and **Conclusions**, a reflection, `lab.score()` and the course **Submit** button.
@@ -38,9 +45,11 @@ labkit/        small helper package: units, 3-D viewers/animations, data loaders
 data/          precomputed fallback data (CO curve, CO2 harmonic results, 320 CO2 DFT points)
 results/       created when students run the parts: each part's output for the next (ignored by git)
 docs/          student handout and the instructor book (instructor_guide.md)
+slides/        intro.html, the introductory slide show (generated), and its sources in slides/src/
 src/           single source for each part (compNN_*.py) and its assets (src/compNN_*/: plain answer key, quiz);
                src/_shared/pchem_check.py is the one master checker, copied into every lab folder by the build
-tools/         build_notebooks.py: makes the lab folders and instructor/ from src/
+tools/         build_notebooks.py: makes the lab folders and instructor/ from src/;
+               build_slides.py: makes slides/intro.html from slides/src/
 ```
 
 ## Setup on a JupyterHub
@@ -53,7 +62,7 @@ hub image instead, `pip install -r requirements.txt` there and the check finds t
 
 Students need the lab folders, `labkit/` and `data/`; keep the folder structure. **Do not distribute `instructor/` or
 `src/`** (they hold the solutions and the plain answer keys): nbgitpuller copies the *whole* repository to every student, so
-for a public repository keep those two folders in a separate private repository (see the instructor book, §3).
+for a public repository keep those two folders in a separate private repository (see the instructor book, §4).
 
 The [nbgitpuller](https://nbgitpuller.readthedocs.io) buttons on `compute.html` give each student a copy with one click.
 
@@ -73,7 +82,19 @@ python tools/build_notebooks.py --execute     # also runs every instructor noteb
 ```
 
 The answer keys are edited as plain JSON in `src/compNN_*/answers_compNN.json`; the build encodes the students' copy. The
-key format, and how the checks and feedback work, are in the instructor book (§4) and the docstring of `pchem_check.py`.
+key format, and how the checks and feedback work, are in the instructor book (§5) and the docstring of `pchem_check.py`.
+
+## Rebuilding the slides
+
+The slide show is built from `slides/src/`: `deck.json` (title and slide order), `deck.css` (shared styles) and one
+`slides/<id>.html` per slide, with its speaker notes in an `<aside>`. Edit those, then:
+
+```bash
+python tools/build_slides.py                  # writes slides/intro.html (one self-contained page)
+```
+
+Don't edit `slides/intro.html` directly. If a part's PySCF calls change, update slides 18–20 (`pyscf1.html`–`pyscf3.html`)
+and §2.9 of the instructor book with them.
 
 ## Reference run times
 
