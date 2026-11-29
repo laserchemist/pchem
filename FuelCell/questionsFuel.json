@@ -1,0 +1,210 @@
+[
+ {
+  "question": "In a unitized regenerative fuel cell, the platinum wire that makes H₂ while charging is, while discharging, the:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Anode, where H₂ is oxidized",
+    "correct": true,
+    "feedback": "Right: the electrode names follow the reaction, so the same wire changes name."
+   },
+   {
+    "answer": "Cathode, because it was the cathode while charging",
+    "correct": false,
+    "feedback": "While charging it reduces water to H₂ (cathode); while discharging it oxidizes H₂ (anode)."
+   },
+   {
+    "answer": "Neither: it only stores gas",
+    "correct": false,
+    "feedback": "It stores H₂ and is also where H₂ reacts."
+   },
+   {
+    "answer": "Positive terminal in both modes",
+    "correct": false,
+    "feedback": "Its role, and the reaction on it, reverse between the two modes."
+   }
+  ]
+ },
+ {
+  "question": "Just after charging, the H₂/Cl₂ cell's rest voltage can be well above E° = 1.358 V because:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "The solution at the hydrogen electrode is alkaline, which raises the emf by about 59 mV per pH unit",
+    "correct": true,
+    "feedback": "Yes: E = E° + (RT ln10/F)·pH for this cell."
+   },
+   {
+    "answer": "The power supply is still charging the cell",
+    "correct": false,
+    "feedback": "The supply is disconnected; the rest voltage is the cell's own emf."
+   },
+   {
+    "answer": "Overpotential adds to the emf at open circuit",
+    "correct": false,
+    "feedback": "With no current there is no overpotential."
+   },
+   {
+    "answer": "Cl₂ is more soluble than H₂",
+    "correct": false,
+    "feedback": "Solubility affects how much gas is stored, not the emf at fixed activities."
+   }
+  ]
+ },
+ {
+  "question": "A cell has rest voltage E_r and internal resistance R_i. The power delivered to an external resistor is largest when:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "R_e = R_i",
+    "correct": true,
+    "feedback": "dP/dR_e = 0 gives R_e = R_i, and then P = E_r²/4R_i."
+   },
+   {
+    "answer": "R_e is as small as possible",
+    "correct": false,
+    "feedback": "Then the current is large but almost all the voltage is lost inside the cell."
+   },
+   {
+    "answer": "R_e is as large as possible",
+    "correct": false,
+    "feedback": "Then the voltage is high but the current, and the power, go to zero."
+   },
+   {
+    "answer": "R_e = 2R_i",
+    "correct": false,
+    "feedback": "Try the algebra: the maximum of E_r²R_e/(R_i + R_e)² is at R_e = R_i."
+   }
+  ]
+ },
+ {
+  "question": "Your internal resistance is about 10⁴ Ω, while the electrolyte's resistance is about 10² Ω. Most of the voltage loss is therefore:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "At the electrode surfaces: slow charge transfer (activation)",
+    "correct": true,
+    "feedback": "Right: R_i ≈ RT/(nF j₀ A), so a small exchange current density gives a large resistance."
+   },
+   {
+    "answer": "In the electrolyte between the wires",
+    "correct": false,
+    "feedback": "That's the small 10² Ω part."
+   },
+   {
+    "answer": "In the copper leads",
+    "correct": false,
+    "feedback": "Leads are well under an ohm."
+   },
+   {
+    "answer": "In the voltmeter",
+    "correct": false,
+    "feedback": "A voltmeter draws almost no current."
+   }
+  ]
+ },
+ {
+  "question": "At the heaviest loads, the voltage collapses and keeps falling while the switch is closed. This is the:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Mass-transport region: the gas near the electrodes is used up faster than it is resupplied",
+    "correct": true,
+    "feedback": "Yes: the thin layer holds only nanomoles of gas."
+   },
+   {
+    "answer": "Activation region",
+    "correct": false,
+    "feedback": "Activation losses dominate at the smallest currents."
+   },
+   {
+    "answer": "Ohmic region",
+    "correct": false,
+    "feedback": "Ohmic losses grow linearly and don't drift with time at a fixed current."
+   },
+   {
+    "answer": "Thermoneutral region",
+    "correct": false,
+    "feedback": "The thermoneutral voltage is a thermodynamic quantity, not a region of the polarization curve."
+   }
+  ]
+ },
+ {
+  "question": "A discharge passes 3.4 mC. How many moles of H₂ were oxidized?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "About 1.8 × 10⁻⁸ mol, from Q/(2F)",
+    "correct": true,
+    "feedback": "Two electrons per H₂: 3.4×10⁻³ / (2 × 96485)."
+   },
+   {
+    "answer": "About 3.5 × 10⁻⁸ mol",
+    "correct": false,
+    "feedback": "That's Q/F: each H₂ gives two electrons."
+   },
+   {
+    "answer": "About 3.4 × 10⁻³ mol",
+    "correct": false,
+    "feedback": "That's the charge in coulombs, not moles."
+   },
+   {
+    "answer": "About 6.6 × 10² mol",
+    "correct": false,
+    "feedback": "That's 2F/Q, upside down."
+   }
+  ]
+ },
+ {
+  "question": "Charging the H₂/O₂ cell at a constant current, the ratio of gas volumes H₂ : O₂ is about:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "2 : 1",
+    "correct": true,
+    "feedback": "Same charge: n(H₂) = Q/2F and n(O₂) = Q/4F."
+   },
+   {
+    "answer": "1 : 1",
+    "correct": false,
+    "feedback": "O₂ takes four electrons per molecule, H₂ two."
+   },
+   {
+    "answer": "1 : 2",
+    "correct": false,
+    "feedback": "That's upside down."
+   },
+   {
+    "answer": "It depends on the electrode size",
+    "correct": false,
+    "feedback": "Faraday's law fixes the ratio, whatever the electrode area."
+   }
+  ]
+ },
+ {
+  "question": "Why did the measured voltages and currents only line up when each file was put on its own elapsed-time axis?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "The two meters were started together, but their clocks disagree by about a minute",
+    "correct": true,
+    "feedback": "The physics (voltage drops when current starts) is the reliable clock."
+   },
+   {
+    "answer": "The ammeter responds a minute slower than the voltmeter",
+    "correct": false,
+    "feedback": "Meter response is well under a second; the steps line up within one reading."
+   },
+   {
+    "answer": "The current takes a minute to reach the voltmeter",
+    "correct": false,
+    "feedback": "Electrical signals don't take a minute to travel."
+   },
+   {
+    "answer": "The time stamps were in different time zones",
+    "correct": false,
+    "feedback": "A time-zone error would be a whole number of hours, not about a minute."
+   }
+  ]
+ }
+]
