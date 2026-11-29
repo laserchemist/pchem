@@ -1,0 +1,109 @@
+[
+ {
+  "question": "What does triple(4) return? Type a number.",
+  "type": "numeric",
+  "answers": [
+   {
+    "type": "value",
+    "value": 13,
+    "correct": true,
+    "feedback": "✅ 3 × 4 + 1 = 13."
+   },
+   {
+    "type": "value",
+    "value": 12,
+    "correct": false,
+    "feedback": "That's 3 × 4. Don't forget the + 1."
+   },
+   {
+    "type": "value",
+    "value": 15,
+    "correct": false,
+    "feedback": "Multiplication comes first: 3 * 4 + 1 = 13, not 3 × (4 + 1)."
+   },
+   {
+    "type": "default",
+    "feedback": "Work it through: x = 4, so 3 * x + 1 = ?"
+   }
+  ],
+  "code": "def triple(x):\n    return 3 * x + 1"
+ },
+ {
+  "question": "A function ends with print(result) instead of return result. What does the call value = f(2) store in value?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "None",
+    "correct": true,
+    "feedback": "✅ The function shows the number but hands back nothing, which Python calls None."
+   },
+   {
+    "answer": "The printed number",
+    "correct": false,
+    "feedback": "print only displays it. To keep it, the function must return it."
+   },
+   {
+    "answer": "The text of the print line",
+    "correct": false,
+    "feedback": "Nothing is returned at all, so value is None."
+   },
+   {
+    "answer": "An error",
+    "correct": false,
+    "feedback": "No error yet, but the next line that uses value will probably raise a TypeError."
+   }
+  ]
+ },
+ {
+  "question": "What happens to code after a return line inside the function?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "It never runs: return ends the function",
+    "correct": true,
+    "feedback": "✅ return hands back the result and leaves the function immediately."
+   },
+   {
+    "answer": "It runs after the result is returned",
+    "correct": false,
+    "feedback": "Once return runs, the function is finished."
+   },
+   {
+    "answer": "It runs the next time the function is called",
+    "correct": false,
+    "feedback": "It never runs (unless return is inside an if that's skipped)."
+   },
+   {
+    "answer": "Python raises an error",
+    "correct": false,
+    "feedback": "No error; the code is just unreachable."
+   }
+  ]
+ },
+ {
+  "question": "Which call converts 25 °C using def celsius_to_kelvin(t_C):?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "celsius_to_kelvin(25)",
+    "correct": true,
+    "feedback": "✅ The name, then the argument in round brackets."
+   },
+   {
+    "answer": "celsius_to_kelvin[25]",
+    "correct": false,
+    "feedback": "Square brackets are for indexing lists and arrays. Calls use round brackets."
+   },
+   {
+    "answer": "celsius_to_kelvin = 25",
+    "correct": false,
+    "feedback": "That would replace your function with the number 25!"
+   },
+   {
+    "answer": "def celsius_to_kelvin(25)",
+    "correct": false,
+    "feedback": "def is only for defining. To call, just write the name and the brackets."
+   }
+  ]
+ }
+]

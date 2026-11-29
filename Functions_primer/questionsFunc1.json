@@ -1,0 +1,132 @@
+[
+ {
+  "question": "Which word starts the definition of a function in Python?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "def",
+    "correct": true,
+    "feedback": "✅ Right: def, then the name, the parameters in brackets, and a colon."
+   },
+   {
+    "answer": "function",
+    "correct": false,
+    "feedback": "That's JavaScript. Python uses def."
+   },
+   {
+    "answer": "define",
+    "correct": false,
+    "feedback": "Close, but Python shortens it to def."
+   },
+   {
+    "answer": "return",
+    "correct": false,
+    "feedback": "return ends the function and hands back the result; def starts it."
+   }
+  ]
+ },
+ {
+  "question": "What does the colon at the end of the header line do?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "It ends the header: the indented body follows",
+    "correct": true,
+    "feedback": "✅ Yes. Forget it and you get SyntaxError: expected ':'."
+   },
+   {
+    "answer": "It divides two numbers",
+    "correct": false,
+    "feedback": "Division is /. The colon marks where the header ends."
+   },
+   {
+    "answer": "It's optional decoration",
+    "correct": false,
+    "feedback": "It's required: without it Python stops with a SyntaxError."
+   },
+   {
+    "answer": "It starts a comment",
+    "correct": false,
+    "feedback": "Comments start with #."
+   }
+  ]
+ },
+ {
+  "question": "How does Python know which lines belong to the function?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "They are indented under the def line (4 spaces)",
+    "correct": true,
+    "feedback": "✅ Indentation is part of Python's grammar, not just style."
+   },
+   {
+    "answer": "They are between curly brackets { }",
+    "correct": false,
+    "feedback": "That's C or Java. Python uses indentation."
+   },
+   {
+    "answer": "Every line until the end of the cell",
+    "correct": false,
+    "feedback": "Only the indented lines. The first line that isn't indented is outside the function."
+   },
+   {
+    "answer": "They end with a semicolon",
+    "correct": false,
+    "feedback": "Python doesn't need semicolons."
+   }
+  ]
+ },
+ {
+  "question": "In def ohms_current(V, R):, what are V and R?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Parameters: names for the inputs",
+    "correct": true,
+    "feedback": "✅ When you call ohms_current(1.5, 1e5), V becomes 1.5 and R becomes 100000."
+   },
+   {
+    "answer": "Outputs",
+    "correct": false,
+    "feedback": "The output is what return hands back."
+   },
+   {
+    "answer": "Constants defined elsewhere",
+    "correct": false,
+    "feedback": "They are new names that exist only inside the function, set by the caller."
+   },
+   {
+    "answer": "Units",
+    "correct": false,
+    "feedback": "Units go in the docstring or a comment; V and R are the inputs."
+   }
+  ]
+ },
+ {
+  "question": "You run a cell containing only a def block. What happens?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Python learns the function; nothing is calculated until you call it",
+    "correct": true,
+    "feedback": "✅ Defining is writing the recipe; calling is cooking."
+   },
+   {
+    "answer": "The function runs once with x = 0",
+    "correct": false,
+    "feedback": "Nothing runs until you call it, e.g. double(21)."
+   },
+   {
+    "answer": "It prints the answer",
+    "correct": false,
+    "feedback": "There's no answer yet: no input has been given."
+   },
+   {
+    "answer": "An error, because no inputs were given",
+    "correct": false,
+    "feedback": "Defining needs no inputs; only calling does."
+   }
+  ]
+ }
+]

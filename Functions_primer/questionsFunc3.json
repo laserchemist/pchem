@@ -1,0 +1,106 @@
+[
+ {
+  "question": "Which line returns two values from a function?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "return m, sd",
+    "correct": true,
+    "feedback": "✅ A comma between them; the caller writes m, sd = f(...)."
+   },
+   {
+    "answer": "return m and sd",
+    "correct": false,
+    "feedback": "and is a logical operator: it returns just one of them."
+   },
+   {
+    "answer": "return m; return sd",
+    "correct": false,
+    "feedback": "The first return ends the function, so sd is never returned."
+   },
+   {
+    "answer": "return (m sd)",
+    "correct": false,
+    "feedback": "That's a SyntaxError: separate the values with a comma."
+   }
+  ]
+ },
+ {
+  "question": "c is a numpy array of 4 concentrations. What does np.sqrt(c) give?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "An array of 4 square roots",
+    "correct": true,
+    "feedback": "✅ numpy works element by element."
+   },
+   {
+    "answer": "One number: the square root of the sum",
+    "correct": false,
+    "feedback": "No summing happens: each element gets its own square root."
+   },
+   {
+    "answer": "An error",
+    "correct": false,
+    "feedback": "np.sqrt works on arrays. math.sqrt would give the error."
+   },
+   {
+    "answer": "The square root of the first element only",
+    "correct": false,
+    "feedback": "Every element is used."
+   }
+  ]
+ },
+ {
+  "question": "Inside a function you write temp = 2 * x. After the function returns, what is temp outside it?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "It doesn't exist outside (NameError), unless you return it",
+    "correct": true,
+    "feedback": "✅ Names created inside a function are local to it."
+   },
+   {
+    "answer": "2 * x, from the last call",
+    "correct": false,
+    "feedback": "Local names disappear when the function finishes. Return the value to keep it."
+   },
+   {
+    "answer": "0",
+    "correct": false,
+    "feedback": "It isn't set to zero; it simply doesn't exist outside."
+   },
+   {
+    "answer": "None",
+    "correct": false,
+    "feedback": "Not None: it isn't defined at all outside the function."
+   }
+  ]
+ },
+ {
+  "question": "Why should power_W call ohms_current instead of repeating V / R?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "One formula in one place: fix it once and every function using it is fixed",
+    "correct": true,
+    "feedback": "✅ That's the main reason to build with functions."
+   },
+   {
+    "answer": "It runs much faster",
+    "correct": false,
+    "feedback": "Speed is about the same. The benefit is fewer places for mistakes."
+   },
+   {
+    "answer": "Python requires it",
+    "correct": false,
+    "feedback": "Python would accept V * V / R too; it's good practice, not a rule."
+   },
+   {
+    "answer": "It changes the answer",
+    "correct": false,
+    "feedback": "Same answer; better code."
+   }
+  ]
+ }
+]
