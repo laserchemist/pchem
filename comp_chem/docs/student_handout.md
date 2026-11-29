@@ -28,6 +28,12 @@ with a molecule, and how the seven parts fit together.
   `intro.html#18` jumps straight there.
 - Press **N** for the speaker notes, which explain each slide in more detail; **F** for full screen; ← / → to move.
 
+**New to writing Python functions?** Every part asks you to complete short functions (`def`, an indented body, `return`).
+If that is new to you, or rusty, do the **🧩 Python Functions** primer first (about an hour, before Session 1): the
+**Python Functions** button under **Start here** on `compute.html`, or `Functions_primer/Functions_primer.ipynb` in your
+hub folder. It covers the parts of a function, `return` versus `print`, several inputs and default values, functions on whole
+arrays, returning two results, and reading error messages, with answer checks like the ones in this lab.
+
 ## Schedule
 
 | when | parts | goals |
