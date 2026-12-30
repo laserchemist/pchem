@@ -13,3 +13,5 @@ __pycache__/
 .Python
 # results the computational labs pass from one lab to the next
 comp_chem/results/
+# files saved here by Claude (may include solved instructor notebooks)
+Claude outputs/
