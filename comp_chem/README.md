@@ -40,16 +40,12 @@ found). Parts 2–7 import `labkit` from `comp_chem/`, and pass results to the n
 
 ```
 comp01_H2_O2/ ... comp07_project/   the seven parts, course format     <- what students open
-instructor/    the same labs with solutions, sample answers, plain answer keys and executed outputs
 labkit/        small helper package: units, 3-D viewers/animations, data loaders, results/ helpers
 data/          precomputed fallback data (CO curve, CO2 harmonic results, 320 CO2 DFT points)
 results/       created when students run the parts: each part's output for the next (ignored by git)
-docs/          student handout and the instructor book (instructor_guide.md)
+docs/          student handout
 slides/        intro.html, the introductory slide show (generated), and its sources in slides/src/
-src/           single source for each part (compNN_*.py) and its assets (src/compNN_*/: plain answer key, quiz);
-               src/_shared/pchem_check.py is the one master checker, copied into every lab folder by the build
-tools/         build_notebooks.py: makes the lab folders and instructor/ from src/;
-               build_slides.py: makes slides/intro.html from slides/src/
+tools/         build_slides.py: makes slides/intro.html from slides/src/
 ```
 
 ## Setup on a JupyterHub
@@ -60,29 +56,20 @@ Nothing has to be installed on the hub. Each part starts with a **Software check
 (1–2 minutes). To change the PySCF version for every part, edit `REQUIRED` in `hub_setup.py`. If you can add packages to the
 hub image instead, `pip install -r requirements.txt` there and the check finds them already installed.
 
-Students need the lab folders, `labkit/` and `data/`; keep the folder structure. **Do not distribute `instructor/` or
-`src/`** (they hold the solutions and the plain answer keys): nbgitpuller copies the *whole* repository to every student, so
-for a public repository keep those two folders in a separate private repository (see the instructor book, §4).
+Students need the lab folders, `labkit/` and `data/`; keep the folder structure. nbgitpuller copies the *whole* repository to
+every student, so solutions, plain answer keys and the sources never go here: they are in a separate private repository for
+instructors.
 
 The [nbgitpuller](https://nbgitpuller.readthedocs.io) buttons on `compute.html` give each student a copy with one click.
 
 On a shared hub, limit PySCF's threads so that one student does not take every core: set `OMP_NUM_THREADS=2`
 (or 4) in the hub's environment.
 
-## Rebuilding the notebooks
+## Changing the notebooks
 
-Edit the sources in `src/`. A solution line ends with `# SOLUTION` (students see `x = ...`), sample answers are
-`# %% [markdown] answer` cells (students see `ANSWER`), and instructor-only cells start with `# %% [markdown] instructor`.
-Then:
-
-```bash
-python tools/build_notebooks.py               # writes the lab folders and instructor/
-python tools/build_notebooks.py --only comp04 # one lab
-python tools/build_notebooks.py --execute     # also runs every instructor notebook (about 10 minutes on 8 cores)
-```
-
-The answer keys are edited as plain JSON in `src/compNN_*/answers_compNN.json`; the build encodes the students' copy. The
-key format, and how the checks and feedback work, are in the instructor book (§5) and the docstring of `pchem_check.py`.
+The lab folders (`compNN_*/`) are generated. Their sources, answer keys and build script are in the instructors' private
+repository, so don't edit the notebooks here: the next build would overwrite the change. Instructors who want to adapt a part or
+need the solutions can contact the repository's owner.
 
 ## Rebuilding the slides
 
@@ -94,7 +81,7 @@ python tools/build_slides.py                  # writes slides/intro.html (one se
 ```
 
 Don't edit `slides/intro.html` directly. If a part's PySCF calls change, update slides 18–20 (`pyscf1.html`–`pyscf3.html`)
-and §2.9 of the instructor book with them.
+with them.
 
 ## Reference run times
 
