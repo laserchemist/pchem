@@ -1,0 +1,184 @@
+[
+ {
+  "question": "Which of these is a unit of surface tension?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "N/m",
+    "correct": true,
+    "feedback": "Right — force per length, the same as energy per area (J/m²)."
+   },
+   {
+    "answer": "N/m²",
+    "correct": false,
+    "feedback": "That is a pressure (Pa)."
+   },
+   {
+    "answer": "J/m³",
+    "correct": false,
+    "feedback": "That is an energy per volume, also a pressure."
+   },
+   {
+    "answer": "J/m",
+    "correct": false,
+    "feedback": "That is an energy per length, which equals a force (N)."
+   }
+  ]
+ },
+ {
+  "question": "Why does a small free drop of water become a sphere?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "A sphere has the least surface area for its volume, so it has the lowest free energy",
+    "correct": true,
+    "feedback": "Yes — dG = γ dA with γ > 0, so shrinking the surface is spontaneous."
+   },
+   {
+    "answer": "Gravity pulls equally on all sides",
+    "correct": false,
+    "feedback": "Gravity flattens drops; it doesn't round them."
+   },
+   {
+    "answer": "The pressure inside a drop is lower than outside",
+    "correct": false,
+    "feedback": "It's higher inside, by 2γ/r."
+   },
+   {
+    "answer": "Surface tension is zero for a sphere",
+    "correct": false,
+    "feedback": "γ is a property of the liquid, not of its shape."
+   }
+  ]
+ },
+ {
+  "question": "A second capillary has half the radius of the first. Pure water rises in it:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "About twice as high",
+    "correct": true,
+    "feedback": "Right — h ≈ 2γ/(ρgr), so h goes as 1/r."
+   },
+   {
+    "answer": "About half as high",
+    "correct": false,
+    "feedback": "A narrower tube has a more strongly curved meniscus, so the liquid rises higher."
+   },
+   {
+    "answer": "To the same height",
+    "correct": false,
+    "feedback": "The height depends on the radius; γ does not."
+   },
+   {
+    "answer": "About four times as high",
+    "correct": false,
+    "feedback": "h goes as 1/r, not 1/r²."
+   }
+  ]
+ },
+ {
+  "question": "Butanol lowers the surface tension of water. The Gibbs isotherm then says that:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Γ > 0: butanol is more concentrated at the surface than in the bulk",
+    "correct": true,
+    "feedback": "Yes — Γ = −(1/RT) dγ/d ln c, and the slope is negative."
+   },
+   {
+    "answer": "Γ < 0: butanol avoids the surface",
+    "correct": false,
+    "feedback": "That is NaCl, which raises γ."
+   },
+   {
+    "answer": "Γ = 0: butanol is spread uniformly",
+    "correct": false,
+    "feedback": "Then γ would not depend on concentration."
+   },
+   {
+    "answer": "Butanol forms a separate layer of pure liquid",
+    "correct": false,
+    "feedback": "It forms at most a single layer of molecules at these concentrations."
+   }
+  ]
+ },
+ {
+  "question": "As NaCl is added, the capillary rise gets slightly smaller, yet the surface tension increases. Why?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "The density increases by a larger factor than h decreases",
+    "correct": true,
+    "feedback": "Right — γ depends on the product ρ(h + r/3), and ρ rises by 15 % at 4 M."
+   },
+   {
+    "answer": "The capillary radius changes with concentration",
+    "correct": false,
+    "feedback": "The glass stays the same; r was found once, with water."
+   },
+   {
+    "answer": "NaCl makes the contact angle negative",
+    "correct": false,
+    "feedback": "A contact angle can't be negative."
+   },
+   {
+    "answer": "The equation doesn't work for salt solutions",
+    "correct": false,
+    "feedback": "It works for any liquid that wets the glass, if you use its own density."
+   }
+  ]
+ },
+ {
+  "question": "Where does the factor of 2 in x₀ = (1/2RT)(dγ/dc′) for NaCl come from?",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Each NaCl gives two ions, and both contribute to the Gibbs equation",
+    "correct": true,
+    "feedback": "Yes — the total ion concentration is c = 2c′."
+   },
+   {
+    "answer": "The surface has two sides",
+    "correct": false,
+    "feedback": "The factor counts solute particles, not surfaces."
+   },
+   {
+    "answer": "The Laplace equation ΔP = 2γ/r",
+    "correct": false,
+    "feedback": "That 2 is already inside the measured γ."
+   },
+   {
+    "answer": "Averaging the readings from above and below",
+    "correct": false,
+    "feedback": "Averaging affects h, not the Gibbs isotherm."
+   }
+  ]
+ },
+ {
+  "question": "A solution is 4.00 molar in NaCl. Its molality is:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Larger than 4.00 mol/kg, because one liter of the solution contains less than 1 kg of water",
+    "correct": true,
+    "feedback": "Right — 1.148 kg of solution minus 0.234 kg of salt leaves 0.914 kg of water, so m = 4.37 mol/kg."
+   },
+   {
+    "answer": "Exactly 4.00 mol/kg, because one liter of water has a mass of 1 kg",
+    "correct": false,
+    "feedback": "A liter of solution is not a liter of water: part of its mass and volume is salt."
+   },
+   {
+    "answer": "Smaller than 4.00 mol/kg, because the solution is denser than water",
+    "correct": false,
+    "feedback": "That would be moles per kilogram of solution. Molality is per kilogram of water."
+   },
+   {
+    "answer": "Impossible to find without knowing the temperature of the lab",
+    "correct": false,
+    "feedback": "You need the density of the solution, which you have in the table."
+   }
+  ]
+ }
+]

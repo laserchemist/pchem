@@ -15,6 +15,7 @@ Jupyter notebooks for **CHEM 3376 — Physical Chemistry Laboratory: Data Analys
 | **Experiments** | `CpCv_adiabatic/` | `CpCv_adiabatic.ipynb` | Heat capacity ratio C<sub>p</sub>/C<sub>v</sub> by adiabatic expansion (Clément–Desormes) |
 | | `Conductance/` | `Conductance.ipynb` | Conductance of electrolytes: Kohlrausch's law and the K<sub>a</sub> of acetic acid |
 | | `FuelCell/` | `FuelCell.ipynb` | Fuel cells: the H₂/Cl₂ and H₂/O₂ unitized regenerative thin-layer fuel cells |
+| | `SurfaceTension/` | `SurfaceTension.ipynb` | Surface tension of *n*-butanol and NaCl solutions by capillary rise: Gibbs isotherm, area per molecule, empty-layer thickness |
 | **Computation** | `comp_chem/` | one per part, in `comp01_H2_O2/` … `comp07_project/` | From electrons to infrared spectra: one lab in seven short parts, from the H atom to CO₂ dynamics. See [`comp_chem/README.md`](comp_chem/README.md) and the [introductory slides](https://laserchemist.github.io/pchem/comp_chem/slides/intro.html). |
 
 Each experiment folder has the notebook, example data (`example_*.csv`) and a template for your own data where needed,
