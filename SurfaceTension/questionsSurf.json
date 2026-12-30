@@ -78,6 +78,32 @@
   ]
  },
  {
+  "question": "Mercury in a narrow glass tube has a bulging (convex) meniscus. Compared with the mercury outside the tube, its level inside is:",
+  "type": "multiple_choice",
+  "answers": [
+   {
+    "answer": "Lower, because the pressure just under a convex surface is higher than atmospheric",
+    "correct": true,
+    "feedback": "Right — cohesion beats adhesion, θ > 90°, cos θ < 0, so h is negative."
+   },
+   {
+    "answer": "Higher, because mercury has a much larger surface tension than water has",
+    "correct": false,
+    "feedback": "A large γ makes the effect bigger, but the sign of cos θ sets its direction."
+   },
+   {
+    "answer": "Higher, because the glass attracts mercury atoms very strongly",
+    "correct": false,
+    "feedback": "If it did, the meniscus would be concave."
+   },
+   {
+    "answer": "The same, because surface tension only affects liquids that wet the glass",
+    "correct": false,
+    "feedback": "Surface tension acts in both cases; the shape of the meniscus decides the direction."
+   }
+  ]
+ },
+ {
   "question": "Butanol lowers the surface tension of water. The Gibbs isotherm then says that:",
   "type": "multiple_choice",
   "answers": [
